@@ -176,6 +176,28 @@ a{color:inherit}
 @keyframes collapse{to{opacity:0;transform:scale(.96);height:0;padding-top:0;padding-bottom:0;margin-top:-16px}}
 @media (max-width:560px){.item .pic,.item .tile{width:72px;height:72px}.item .ttl{font-size:16px}.tl{grid-template-columns:44px 1fr}.day-items::before{left:-38px}}
 
+
+/* ---------- time-slot timeline ---------- */
+.items{position:relative;gap:0}
+.items::before{content:"";position:absolute;left:71px;top:18px;bottom:18px;width:2px;background:linear-gradient(var(--line),var(--line-2));border-radius:2px}
+.slot{display:grid;grid-template-columns:56px 30px 1fr;column-gap:8px;align-items:stretch;position:relative;padding:5px 0}
+.slot .rail{text-align:right;padding-top:14px;font-variant-numeric:tabular-nums}
+.slot .rail .st{display:block;font-size:14px;font-weight:700;color:var(--ink)}
+.slot .rail .en{display:block;font-size:12px;font-weight:600;color:var(--ink-3);margin-top:2px}
+.slot .rail .dur{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;color:var(--cat-move);background:#EAF2FE;border-radius:var(--r-pill);padding:2px 7px;white-space:nowrap}
+.slot .node{display:flex;justify-content:center;padding-top:16px;z-index:1}
+.slot .node i{width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--ink-3);display:block}
+.slot .item{margin:0}
+.slot.transit{padding:2px 0}
+.slot.transit .rail{padding-top:8px}
+.slot.transit .node{padding-top:10px}
+.slot.transit .node i{width:9px;height:9px;border-color:var(--cat-move);background:#EAF2FE}
+.transit-row{display:flex;align-items:center;gap:10px;padding:8px 14px;border:1.5px dashed #C9DDF8;background:#F5F9FF;border-radius:var(--r-pill);color:var(--ink-2);font-size:14px;text-align:left;width:100%;cursor:pointer}
+.transit-row .ico{color:var(--cat-move);flex:none}
+.transit-row b{color:var(--ink);font-weight:600}
+.transit-row .tdur{margin-left:auto;flex:none;font-weight:700;color:var(--cat-move);background:#fff;border:1px solid #C9DDF8;border-radius:var(--r-pill);padding:2px 10px;font-size:12px;white-space:nowrap}
+@media (max-width:560px){.slot{grid-template-columns:46px 22px 1fr;column-gap:6px}.items::before{left:56px}.slot .rail .st{font-size:12px}.transit-row{font-size:13px;padding:8px 10px}}
+
 /* coach mark */
 .coach{position:relative;background:#222;color:#fff;border-radius:var(--r-m);padding:22px 52px 22px 24px;box-shadow:var(--sh-2);margin:0 0 24px;animation:pop .45s cubic-bezier(.34,1.56,.64,1) both}
 .coach h3{font-size:19px;font-weight:600;margin-bottom:6px}
@@ -863,9 +885,19 @@ DAYS.forEach((d,i)=>{
   <div class="dhd"><div class="cal2"><small>${d.dw}</small><b>${d.dn}</b></div><div><div class="kick"><span>${m.n} · ${base}</span>${d.party?`<span class="status todo" style="background:#F1ECFE;color:#5B34C9">${ic('i-party')}Party night</span>`:''}</div><h2>${m.sum}</h2></div></div>
   ${m.heads?`<div class="heads">${ic('i-alert')}<span>${m.heads}</span></div>`:''}
   <div class="items">`;
+  const parseT=t=>{const m=String(t).match(/(\d{1,2}):(\d{2})\s*(AM|PM)?/i);if(!m)return null;let h=+m[1];if(m[3]){const ap=m[3].toUpperCase();if(ap==='PM'&&h<12)h+=12;if(ap==='AM'&&h===12)h=0}return h*60+ +m[2]};
+  const fmtDur=mins=>mins>=60?`${Math.floor(mins/60)}h${mins%60?' '+(mins%60)+'m':''}`:`${mins}m`;
   d.items.forEach(it=>{
+    const parts=String(it.t).split(/[–-]/).map(x=>x.trim());
+    const a=parseT(parts[0]), b=parts[1]?parseT(parts[1]):null;
+    const dur=(a!=null&&b!=null&&b>a)?fmtDur(b-a):null;
+    const rail=`<span class="rail"><span class="st">${parts[0]}</span>${parts[1]?`<span class="en">to ${parts[1]}</span>`:''}${dur?`<span class="dur">${dur}</span>`:''}</span><span class="node"><i></i></span>`;
+    if(it.c==='move'){
+      html+=`<div class="slot transit">${rail}<button class="transit-row item" data-p="${it.p}" style="box-shadow:none">${ic(it.ic||'i-car')}<span><b>${it.ti}</b> · ${it.s}</span>${dur?`<span class="tdur">${dur} transit</span>`:''}</button></div>`;
+      return;
+    }
     const vis=it.img?`<img class="pic" src="${it.img}" alt="" loading="lazy">`:`<span class="tile" style="background:${TINT[it.c]};color:${CAT[it.c].c}">${ic(it.ic||CAT[it.c].i)}</span>`;
-    html+=`<button class="item${it.opt?' ghost':''}" data-p="${it.p}">${vis}<span><span class="time">${it.t}</span><span class="ttl" style="display:block">${it.ti}${it.opt?'<span class="opt">Optional</span>':''}</span><span class="sub" style="display:block">${it.s}</span></span>${it.opt?`<span class="x" role="button" tabindex="0" aria-label="Hide">${ic('i-x')}</span>`:''}</button>`;
+    html+=`<div class="slot">${rail}<button class="item${it.opt?' ghost':''}" data-p="${it.p}">${vis}<span><span class="ttl" style="display:block">${it.ti}${it.opt?'<span class="opt">Optional</span>':''}</span><span class="sub" style="display:block">${it.s}</span></span>${it.opt?`<span class="x" role="button" tabindex="0" aria-label="Hide">${ic('i-x')}</span>`:''}</button></div>`;
   });
   html+=`</div><div class="dyn" data-dyn="${d.k}"></div><button class="add-day press" data-add="${d.k}">${ic('i-plus')}Add to ${d.dw} ${d.k==='01'?'Jan 1':'Dec '+d.dn}</button>`;
   if(st) html+=`<a class="tonight" href="#stay-${m.sleep}">${st.img?`<img src="${st.img}" alt="">`:`<span class="ph">${ic('i-home','ico lg')}</span>`}<span class="tx"><small>Tonight</small><b>${st.n}</b><span style="color:${st.ok?'var(--ink-2)':'#C1123B'};font-size:14px">${st.s}</span></span>${ic('i-chr')}</a>`;
