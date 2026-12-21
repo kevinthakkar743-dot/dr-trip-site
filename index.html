@@ -797,7 +797,7 @@ footer .page{padding-top:28px;padding-bottom:28px;display:flex;justify-content:s
         <div class="bk-note"><svg class="ico"><use href="#i-info"/></svg><span>Tell your waiter about any allergies. If a deposit was paid, request the discount at payment. No selfie lights; pro cameras &amp; decorations need prior approval.</span></div>
       </div>
       <div class="bk" id="bk-scuba">
-        <div class="bk-top"><div class="ph" style="background:#FDEBF0;color:var(--cat-exp)"><svg class="ico"><use href="#i-dive"/></svg></div><div class="tx"><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="status ok"><svg class="ico"><use href="#i-check"/></svg>Booked</span><span class="prov"><svg class="ico" style="width:12px;height:12px"><use href="#i-dive"/></svg>Scuba &amp; Chill SRL</span></div><b>Catalina Island Diving · 5 Divers</b><span>Direct arrival at meeting point · Under Kevin Thakkar</span></div><a class="btn-gray press" href="https://maps.app.goo.gl/cbEEuqHwawBtXftV6?g_st=com.google.maps.preview.copy" target="_blank" rel="noopener">Meeting point</a></div>
+        <div class="bk-top"><div class="ph" style="background:#FDEBF0;color:var(--cat-exp)"><svg class="ico"><use href="#i-dive"/></svg></div><div class="tx"><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="status ok"><svg class="ico"><use href="#i-check"/></svg>Booked by Kevin</span><span class="prov"><svg class="ico" style="width:12px;height:12px"><use href="#i-dive"/></svg>Scuba &amp; Chill SRL</span></div><b>Catalina Island Diving · 5 Divers</b><span>Bayahibe meeting point (18.3683, -68.8394) · Booked by Kevin Thakkar</span></div><a class="btn-gray press" href="https://maps.app.goo.gl/cbEEuqHwawBtXftV6?g_st=com.google.maps.preview.copy" target="_blank" rel="noopener">Meeting point</a></div>
         <div class="bk-grid"><div><small>Date</small><span>Sat Dec 26, 2026</span></div><div><small>Total (w/ fee)</small><span>$805.00</span></div><div><small>Paid (PayPal)</small><span>$300.00 ($60/diver)</span></div><div><small>Cash due on site</small><span><b>$505.00</b> ($101/diver)</span></div></div>
         <div class="bk-note warn"><svg class="ico"><use href="#i-alert"/></svg><span><b>Bring $505.00 USD cash</b> ($101.00 per diver, includes $6 PayPal surcharge). Regular $175/diver discounted to $155/diver (−$100 group discount). Deposit ($60/diver) is non-refundable.</span></div>
         <div class="bk-note"><svg class="ico"><use href="#i-info"/></svg><span>Scuba and Chill SRL · <a href="https://scubachill.com" target="_blank" rel="noopener">scubachill.com</a> · info@scubachill.com · +1 849-218-0207</span></div>
@@ -982,7 +982,7 @@ const P={
  w:{n:'W Punta Cana',lab:'Dec 30 – Jan 1',lon:-68.548,lat:18.79,c:'stay',wiki:'Macao_Beach'},
  sdq:{n:'SDQ airport',lon:-69.669,lat:18.43,c:'move',wiki:'Las_Américas_International_Airport'},
  puj:{n:'PUJ airport',lon:-68.363,lat:18.567,c:'move',wiki:'Punta_Cana_International_Airport'},
- laRomana:{n:'La Romana port',lon:-68.97,lat:18.427,c:'move',wiki:'La_Romana,_Dominican_Republic'},
+ scubaMeet:{n:'Scuba & Chill (Bayahibe)',lon:-68.8393872,lat:18.3682603,c:'move',wiki:'Bayahibe'},
  tres:{n:'Los Tres Ojos',lon:-69.845,lat:18.49,c:'exp',wiki:'The_Three_Eyes'},
  malecon:{n:'Malecón',lon:-69.91,lat:18.455,c:'food',wiki:'Santo_Domingo'},
  pesc:{n:'Pueblo de los Pescadores',lon:-69.54,lat:19.322,c:'food',wiki:'Las_Terrenas'},
@@ -1021,16 +1021,16 @@ const DAYS=[
     'Notes: Inform waiter of allergies. If a deposit was paid, request the discount at payment. No mariachis in the Cave. No selfie lights. Pro cameras & decorations require prior authorization (remove same day).'
   ]}]},
  {k:'26',iso:'2026-12-26',dw:'Sat',dn:26,mo:'Dec',b:'lt',head:'Catalina scuba dive, then Las Terrenas',items:[
-  {t:'07:30 – 09:10',ti:'Check out, drive to Scuba & Chill meeting point',s:'About 1 hr 40 min from Santo Domingo to La Romana meeting point. Leave by 07:30 for buffer, bags in trunk.',c:'move',ic:'i-car',p:'laRomana',from:'sd',to:'laRomana',mapUrl:'https://maps.app.goo.gl/cbEEuqHwawBtXftV6?g_st=com.google.maps.preview.copy'},
-  {t:'09:45 – 16:00',ti:'Catalina Island scuba dive (Scuba & Chill)',s:'Booked for 5 divers (replaced snorkel tour). Arrive directly at meeting point. Total $805 ($300 PayPal deposit paid; bring $505 USD cash on site = $101/diver).',c:'exp',ic:'i-dive',p:'catalina',booked:'Booked · Scuba & Chill',stayId:'bk-scuba',costUsd:505,costLabel:'$505 cash due ($101/diver)',marine:true,mapUrl:'https://maps.app.goo.gl/cbEEuqHwawBtXftV6?g_st=com.google.maps.preview.copy',url:'https://scubachill.com',wiki:'Catalina_Island,_Dominican_Republic',notes:[
-    'Provider: Scuba and Chill SRL · +1 849-218-0207 · info@scubachill.com · scubachill.com',
-    'Receipt (Dec 18, under Kevin Thakkar): 5 divers × $155 discounted ($175 reg − $20 group discount) = $775 + $30 PayPal G&S fee = $805.00 total.',
+  {t:'07:30 – 09:20',ti:'Check out, drive to Scuba & Chill (Bayahibe)',s:'Drive from Santo Domingo directly to the Scuba & Chill meeting point in Bayahibe (18.3683, -68.8394). Leave by 07:30 for buffer, bags in trunk.',c:'move',ic:'i-car',p:'scubaMeet',from:'sd',to:'scubaMeet',mapUrl:'https://maps.app.goo.gl/cbEEuqHwawBtXftV6?g_st=com.google.maps.preview.copy'},
+  {t:'09:45 – 16:00',ti:'Catalina Island scuba dive (Scuba & Chill)',s:'Booked by Kevin Thakkar for 5 divers with Scuba & Chill SRL (Bayahibe meeting point). Total $805 ($300 PayPal deposit paid; bring $505 USD cash on site = $101/diver).',c:'exp',ic:'i-dive',p:'catalina',booked:'Booked by Kevin · Scuba & Chill',stayId:'bk-scuba',costUsd:505,costLabel:'$505 cash due ($101/diver)',marine:true,mapUrl:'https://maps.app.goo.gl/cbEEuqHwawBtXftV6?g_st=com.google.maps.preview.copy',url:'https://scubachill.com',wiki:'Catalina_Island,_Dominican_Republic',notes:[
+    'Booked by Kevin Thakkar · Scuba and Chill SRL · +1 849-218-0207 · info@scubachill.com · scubachill.com',
+    'Meeting point: Bayahibe (18.3683, -68.8394) — guests arrive directly at the meeting point (tap Meeting Point below).',
+    'Receipt (Dec 18, 2026): 5 divers × $155 discounted ($175 reg − $20 group discount) = $775 + $30 PayPal G&S fee = $805.00 total.',
     'Deposit paid via PayPal: $300.00 ($60/diver, non-refundable).',
-    'Remaining cash balance due on site: $505.00 USD ($101.00/diver, includes $6/diver surcharge).',
-    'Guests arrive directly at the meeting point (tap Meeting Point / Google Maps button below).'
+    'Remaining cash balance due on site: $505.00 USD ($101.00/diver, includes $6/diver surcharge).'
   ]},
-  {t:'16:15 – 19:05',ti:'Drive to Las Terrenas',s:'About 2 hr 50 min. Cash tolls in pesos, last stretch in the dark.',c:'move',ic:'i-car',p:'lt',from:'laRomana',to:'lt'},
-  {t:'19:15',ti:'Check in at the Oasis condo',s:'Punta Popy. Free parking, mini pool, beach from the grounds. No check-in after 10 PM.',c:'stay',ic:'i-door',p:'lt',stayId:'stay-lt',conf:'••••JBWF',img:'img/playa-bonita.jpg',booked:'Confirmed'}]},
+  {t:'16:15 – 19:20',ti:'Drive from Bayahibe to Las Terrenas',s:'Drive north from Bayahibe meeting point to Las Terrenas. Cash tolls in pesos, last stretch in the dark.',c:'move',ic:'i-car',p:'lt',from:'scubaMeet',to:'lt'},
+  {t:'19:30',ti:'Check in at the Oasis condo',s:'Punta Popy. Free parking, mini pool, beach from the grounds. No check-in after 10 PM.',c:'stay',ic:'i-door',p:'lt',stayId:'stay-lt',conf:'••••JBWF',img:'img/playa-bonita.jpg',booked:'Confirmed'}]},
  {k:'27',iso:'2026-12-27',dw:'Sun',dn:27,mo:'Dec',b:'lt',head:'Los Haitises boat day, all 5',items:[
   {t:'07:15 – 08:00',ti:'Drive to Samaná port',s:'About 45 min from Punta Popy. Water, sun cover, dry bag.',c:'move',ic:'i-car',p:'port',from:'lt',to:'port'},
   {t:'08:30 – 16:30',ti:'Los Haitises National Park',s:'Limestone islands, mangroves, birdlife, Línea Cave with Taíno paintings and Cueva de la Arena. Rahul Kukreja to book for 5 on Viator: Los Haitises + Cayo Levantado.',c:'exp',img:'img/los-haitises.jpg',p:'haitises',owner:'Rahul Kukreja to book',url:'https://www.viator.com/tours/Dominican-Republic/Bokun-Free-Product-October-2026/d32-69321P1240',costUsd:325,costLabel:'~$60–69 pp',marine:true,wiki:'Los_Haitises_National_Park'},
