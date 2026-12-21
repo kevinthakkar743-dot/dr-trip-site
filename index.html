@@ -312,9 +312,17 @@ a{color:inherit}
 .chip-sm.owner{background:#FFF4F6;color:#C1123B}
 .chip-sm.cost{background:#EAF6E4;color:#2E6A17}
 .chip-sm.ocean{background:#EAF2FE;color:#1F5BB5}
-.scard-links{display:flex;align-items:center;gap:12px;margin-left:auto}
+.scard-links{display:flex;align-items:center;gap:8px;margin-left:auto}
 .link-u{background:none;border:0;padding:2px 0;font-size:13px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
 .link-u .ico{width:13px;height:13px}
+.ibtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;text-decoration:none;flex:none;transition:transform 150ms var(--ease-out),background-color 150ms ease,border-color 150ms ease,color 150ms ease}
+.ibtn:active{transform:scale(.94)}
+.ibtn .ico{width:15px;height:15px}
+.ibtn.map{background:#F5F9FF;border-color:#D5E5FB;color:var(--cat-move)}
+@media (hover:hover) and (pointer:fine){
+  .ibtn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+  .ibtn.map:hover{background:var(--cat-move);border-color:var(--cat-move);color:#fff}
+}
 .scard .x{position:static;width:26px;height:26px;border-radius:50%;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--ink-2)}
 .scard .x:hover{background:var(--bg-3);color:var(--ink)}
 
@@ -1193,7 +1201,10 @@ DAYS.forEach((d,i)=>{
         <div class="scard-sub">${it.s}</div>
         <div class="scard-foot">
           <div class="scard-chips"><span class="chip-sm">${fl.meta}</span></div>
-          <div class="scard-links"><button type="button" class="link-u" data-detail="${d.k}:${idx}">View details</button></div>
+          <div class="scard-links">
+            <a class="ibtn map" href="${gmapsPin(it.p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="Open in Google Maps" title="Open in Google Maps">${ic('i-nav')}</a>
+            <button type="button" class="ibtn" data-detail="${d.k}:${idx}" aria-label="View details" title="View details">${ic('i-info')}</button>
+          </div>
         </div>`;
     } else if(it.c==='move' && it.from && it.to){
       const fName=P[it.from]?.n||it.from, tName=P[it.to]?.n||it.to;
@@ -1212,8 +1223,8 @@ DAYS.forEach((d,i)=>{
         <div class="scard-foot">
           <div class="scard-chips">${it.conf?`<span class="chip-sm">Conf ${it.conf}</span>`:''}</div>
           <div class="scard-links">
-            <a class="link-u" href="${it.mapUrl||gmapsDir(it.from,it.to)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ic('i-nav')}${it.mapUrl?'Meeting point':'Directions'}</a>
-            <button type="button" class="link-u" data-detail="${d.k}:${idx}">View details</button>
+            <a class="ibtn map" href="${it.mapUrl||gmapsDir(it.from,it.to)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="${it.mapUrl?'Open meeting point in Maps':'Open directions in Maps'}" title="${it.mapUrl?'Meeting point':'Directions'}">${ic('i-nav')}</a>
+            <button type="button" class="ibtn" data-detail="${d.k}:${idx}" aria-label="View details" title="View details">${ic('i-info')}</button>
           </div>
         </div>`;
     } else {
@@ -1239,8 +1250,8 @@ DAYS.forEach((d,i)=>{
           </div>
           <div class="scard-links">
             ${it.stayId?`<a class="link-u" href="#${it.stayId}" onclick="event.stopPropagation()">Booking</a>`:''}
-            <a class="link-u" href="${it.mapUrl||gmapsPin(it.p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ic('i-nav')}${it.mapUrl?'Meeting point':'Map'}</a>
-            <button type="button" class="link-u" data-detail="${d.k}:${idx}">View details</button>
+            <a class="ibtn map" href="${it.mapUrl||gmapsPin(it.p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="${it.mapUrl?'Open meeting point in Maps':'Open in Google Maps'}" title="${it.mapUrl?'Meeting point':'Google Maps'}">${ic('i-nav')}</a>
+            <button type="button" class="ibtn" data-detail="${d.k}:${idx}" aria-label="View details" title="View details">${ic('i-info')}</button>
           </div>
         </div>`;
     }
@@ -1421,8 +1432,8 @@ function updateClockAndUpNext(){
       </div>
       <div class="upnext-actions">
         <button type="button" class="btn-mini dark" data-jump-stop="${target.d.k}:${target.idx}">Jump to stop</button>
-        <a class="btn-mini" href="${dirUrl}" target="_blank" rel="noopener">${ic('i-nav')}Directions</a>
-        <button type="button" class="btn-mini" data-detail="${target.d.k}:${target.idx}">Details</button>
+        <a class="ibtn map" href="${dirUrl}" target="_blank" rel="noopener" aria-label="Open in Google Maps" title="Open in Google Maps">${ic('i-nav')}</a>
+        <button type="button" class="ibtn" data-detail="${target.d.k}:${target.idx}" aria-label="View details" title="View details">${ic('i-info')}</button>
       </div>
     </div>`;
   $$('.scard.now-stop').forEach(el=>el.classList.remove('now-stop'));
