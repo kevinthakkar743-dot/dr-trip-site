@@ -1,7 +1,9 @@
 /* ---------- setup ---------- */
+import { study } from './study.js';
 const TZ = 'America/Santo_Domingo', q = new URLSearchParams(location.search), $ = s => document.querySelector(s);
 const local = ['localhost', '127.0.0.1'].includes(location.hostname);
 const API = (local && q.get('api')) || $('meta[name=trip-api]').content;
+const RECORD = !!API && (local ? q.has('api') : !q.has('now')); // tests and previews must not end up in the study
 const KIND_ICON = { flight: 'flight', drive: 'directions_car', boat: 'directions_boat', stay: 'hotel', food: 'restaurant', beach: 'beach_access', nature: 'landscape', dive: 'scuba_diving', surf: 'surfing', sight: 'museum', party: 'nightlife' };
 const KIND_NAME = { flight: 'Flight', drive: 'Drive', boat: 'Boat trip', stay: 'Stay', food: 'Food', beach: 'Beach', nature: 'Nature', dive: 'Diving', surf: 'Surfing', sight: 'Sightseeing', party: 'Night out' };
 const SEA = ['boat', 'dive', 'surf', 'beach'];
@@ -54,7 +56,7 @@ const cell = (...kids) => h('div.cell.pad', null, kids);
 const section = (title, body, aside) => h('section', null, h('div.head', null, h('h2', null, title), aside), body);
 const chip = (label, tone = '', ic) => h(`span.chip${tone && '.' + tone}`, null, ic && icon(ic, 's'), label);
 const button = (l, main) => safe(l.url) && h(`a.btn${main ? '.main' : ''}`, { href: l.url, ...(l.url.startsWith('https:') && { target: '_blank', rel: 'noopener' }) }, l.label);
-const insight = text => { if (!text) return; const p = h('p', null, text); return typeIn(h('div.cell.insight', null, h('div.k', null, icon('auto_awesome', 's'), 'Insight'), p), [p]); };
+const insight = (text, k) => { if (!text) return; const p = h('p', null, text); return typeIn(h('div.cell.insight', { 'data-k': k }, h('div.k', null, icon('auto_awesome', 's'), 'Insight'), p), [p]); };
 
 /** Muse's words arrive letter by letter, once, when they scroll into view. The unwritten part keeps its space, so nothing moves.
     A redraw halfway through picks up where it was; text already read is never typed again, and new text from Muse is. */
@@ -80,13 +82,13 @@ function maps(to, from) {
 
 /** The one list line: a tile with an icon, date or picture, a title, one quiet line above (`top`) or below (`body`) it. Chips are only for what needs attention.
     `more` opens on tap, `map` adds the Google Maps logo. */
-function row({ id, lead: l, top, title, body, tags = [], more, map, link, cls = '' }) {
+function row({ id, k, lead: l, top, title, body, tags = [], more, map, link, cls = '' }) {
   const href = link && safe(link.url), tagline = h('div.tags', null, tags.filter(Boolean), href && button(link)), quiet = body && h('div.b', null, body);
-  if (!more) return h(`div.cell${cls}`, null, h('div.row', null, l, h('div.txt', null, top, h('div.t', null, title), quiet, tagline), map));
+  if (!more) return h(`div.cell${cls}`, { 'data-k': k }, h('div.row', null, l, h('div.txt', null, top, h('div.t', null, title), quiet, tagline), map));
   const btn = h('button.t', { 'aria-expanded': String(open.has(id)), onclick: () => { const o = !open.has(id); o ? open.add(id) : open.delete(id); btn.setAttribute('aria-expanded', o); } }, title, icon('keyboard_arrow_down', 's chev'));
   const line = h('div.row.tap', null, l, h('div.txt', null, top, btn, quiet, tagline), map);
   line.addEventListener('click', e => { if (!e.target.closest('a, button')) btn.click(); });
-  return h(`div.cell${cls}`, null, line, h('div.more', null, h('div', null, h('div.in', null, more))));
+  return h(`div.cell${cls}`, { 'data-k': k }, line, h('div.more', null, h('div', null, h('div.in', null, more))));
 }
 
 const CHANGE = { new: ['New', 'info'], earlier: ['Earlier', 'caution'], later: ['Later', 'caution'], moved: ['Moved', 'caution'] };
@@ -102,7 +104,7 @@ function stopRow(s, d, key) {
     facts({ Time: s.end && !s.approx && `${say(s.time)} to ${say(s.end)}`, Was: s.was && recent(s) && say(s.was), Status: STATUS[s.status]?.[0], Flight: s.flight?.code, 'Arranged by': s.owner, Confirmation: s.conf, 'To pay': s.due && `${usd(s.due.usd)}, ${s.due.label}`, Sea: key === 'today' && SEA.includes(s.kind) && h('span', { 'data-sea': s.id }, 'Loading') }),
     s.links && h('div.btns', null, s.links.map(l => button(l)))].filter(Boolean);
   return row({
-    id: `${key}-${d.date}-${s.id}`, cls: ghost || s.status === 'cancelled' ? '.gone' : over ? '.done' : '',
+    id: `${key}-${d.date}-${s.id}`, k: `stop:${s.id}`, cls: ghost || s.status === 'cancelled' ? '.gone' : over ? '.done' : '',
     lead: lead(null, KIND_ICON[s.kind]), title: s.title,
     top: h('div.at', null, h(ghost ? 's' : 'b', null, `${s.approx ? '~' : ''}${say(s.time)}`), ghost ? `Moved to ${fmtDate(ghost, { weekday: 'short', month: 'short', day: 'numeric' })}` : type),
     body: !ghost && ROAD[s.road?.status] && s.road.note,
@@ -113,7 +115,7 @@ function stopRow(s, d, key) {
 }
 const day = x => x.split(',')[0]; // "Thu Dec 24, 3 PM" is "Thu Dec 24" until the row is opened
 const bookingRow = (b, tonight) => row({
-  id: `booking-${b.id}`, lead: tonight ? lead(null, 'bedtime') : lead(b.image, b.kind === 'car' ? 'directions_car' : 'hotel'), top: tonight && h('div.at', null, h('b', null, 'Tonight'), 'Stay'),
+  id: `booking-${b.id}`, k: `booking:${b.id}`, lead: tonight ? lead(null, 'bedtime') : lead(b.image, b.kind === 'car' ? 'directions_car' : 'hotel'), top: tonight && h('div.at', null, h('b', null, 'Tonight'), 'Stay'),
   title: b.name, body: !tonight && `${day(b.from)} to ${day(b.to)}`,
   tags: [b.tone === 'urgent' ? chip('Fix', 'urgent') : ['to_book', 'cancelled'].includes(b.status) && chip(...STATUS[b.status])], map: maps(place(b.place)),
   more: [facts({ From: b.from, To: b.to, [b.kind === 'car' ? 'Car' : 'Where']: b.where, Status: STATUS[b.status]?.[0], Paid: b.paid, 'To pay': b.due, Confirmation: b.conf, Note: b.note }), b.links && h('div.btns', null, b.links.map(l => button(l)))].filter(Boolean),
@@ -123,7 +125,7 @@ const bookingRow = (b, tonight) => row({
 function cards(d) {
   const list = d.cards.filter(a => visible(a, d)).sort((a, b) => a.time.localeCompare(b.time)); if (!list.length) return;
   const strip = h('div.strip', { tabindex: list.length > 1 ? 0 : null, role: 'group', 'aria-label': 'Updates' }, list.map(a => { const t = h('div.t', null, a.title), b = h('p.b', null, a.body);
-    return typeIn(h('div.cell.pad', null, h('div.cardtop', null, chip(a.label, a.tone, a.icon), h('span.b', null, say(a.time))), t, b, a.link && h('div.btns', null, button(a.link, true))), [t, b]); }));
+    return typeIn(h('div.cell.pad', { 'data-k': `card:${a.id}` }, h('div.cardtop', null, chip(a.label, a.tone, a.icon), h('span.b', null, say(a.time))), t, b, a.link && h('div.btns', null, button(a.link, true))), [t, b]); }));
   const dots = h('div.dots', { 'aria-hidden': 'true' }, list.map((_, i) => h(`i${i ? '' : '.on'}`)));
   strip.addEventListener('scroll', () => { const w = strip.scrollWidth - strip.clientWidth, i = Math.round(strip.scrollLeft / w * (list.length - 1)); [...dots.children].forEach((x, n) => x.classList.toggle('on', n === i)); }, { passive: true });
   return h('section', null, strip, list.length > 1 && dots);
@@ -138,6 +140,7 @@ function until(s, list, d) { // the chip on the map: what is happening, or how l
 }
 function mapCell(s, list, d) {
   hero.el ??= h('div.cell.hero', null, h('div.map', { 'aria-hidden': 'true' }));
+  hero.el.dataset.k = `map:${s.id}`;
   hero.el.querySelectorAll(':scope > :not(.map)').forEach(x => x.remove());
   if (s.image) hero.el.prepend(h('img', { src: `img/${s.image}.jpg`, alt: '' }));
   hero.el.append(h('div.over.sky', null, h('span.chip', { id: 'until' }, until(s, list, d))),
@@ -163,6 +166,12 @@ const WIDGET = {
   note: w => group(insight(w.text)),
   photo: w => group(h('div.cell.photo', null, h('img', { src: `img/${w.image}.jpg`, alt: '' }), w.label && chip(w.label), h('div', null, h('b', null, w.title), w.body))),
   chart: w => { const top = Math.max(...w.bars.map(b => b.value)) || 1, u = w.unit ? ` ${w.unit}` : ''; return titled(w.title, group(cell(h('div.t', null, w.summary), bars(w.bars.map(b => ({ pct: b.value / top * 100, say: `${b.label}, ${b.value.toLocaleString('en-US')}${u}` })), `Most ${top.toLocaleString('en-US')}${u}`, w.summary), h('div.axis.each', { 'aria-hidden': 'true' }, w.bars.map(b => h('span', null, b.label)))))); },
+  ask: w => { // Muse's one-tap question, only for people in the study
+    if (!me.joined()) return;
+    const pick = i => { me.setAnswer(w.id, i); opts.forEach((o, n) => o.setAttribute('aria-pressed', n === i)); };
+    const opts = w.options.map((o, i) => h('button.cell.opt', { 'aria-pressed': String(me.answer(w.id) === i), onclick: () => pick(i) }, o));
+    return group(cell(h('div.k', null, icon('group', 's'), 'Quick question'), h('div.t', null, w.question)), opts);
+  },
   forecast: w => h('div', { 'data-forecast': w.insight ?? '' }),
 };
 
@@ -186,13 +195,13 @@ function timeline(d) {
     const mine = items.filter(i => partOf(i.time) === p); if (!mine.length) return;
     const blocks = []; let run = null;
     for (const { w, s, stay } of mine) {
-      if (w) { blocks.push(WIDGET[w.type]?.(w, d)); run = null; continue; }
+      if (w) { const el = WIDGET[w.type]?.(w, d); if (el) { el.dataset.k = `widget:${w.id}`; blocks.push(el); } run = null; continue; }
       if (!run) blocks.push(run = group());
       if (stay) { run.append(bookingRow(stay, true)); continue; }
       if (s === next && !hide.includes('map')) run.append(mapCell(s, list, d));
       run.append(stopRow(s, d, 'today'));
-      if (s.flight && s.status !== 'cancelled') run.append(flightCell(s));
-      if (s.insight && !s.movedTo) run.append(insight(s.insight));
+      if (s.flight && s.status !== 'cancelled') { const f = flightCell(s); f.dataset.k = `flight:${s.id}`; run.append(f); }
+      if (s.insight && !s.movedTo) run.append(insight(s.insight, `insight:${s.id}`));
     }
     return section(name, h('div.stack', null, blocks), !hide.includes('weather') && h('span.wx', { 'data-part': p }));
   });
@@ -312,14 +321,15 @@ function itinerary() {
       h('span.lead.date', null, h('small', null, fmtDate(d.date, { month: 'short' })), fmtDate(d.date, { day: 'numeric' })),
       h('div.txt', null, h('div.t', null, d.title), h('div.b', null, (main.length ? main : list.slice(0, 2)).map(s => s.title).join(', '))),
       h('div.end', null, d.date === date && h('span.word', null, 'Today'), icon('keyboard_arrow_down', 's chev')));
-    const head = h(`div.cell.day${isOpen ? '.open' : ''}`, null, btn);
+    const head = h(`div.cell.day${isOpen ? '.open' : ''}`, { 'data-k': `day:${d.date}` }, btn);
     if (isOpen) { blocks.push(group(head, d.stops.map(s => stopRow(s, d, 'all')))); run = null; }
     else { if (!run) blocks.push(run = group()); run.append(head); }
   }
   return [
     h('div.col', null, section('Full itinerary', h('div.days', null, blocks), h('span.b', null, `${trip.days.length} days`))),
     h('div.col', null, section('Stays and car', group(trip.bookings.map(b => bookingRow(b)))),
-      section('More', group(h('div.cell', null, h('a.row', { href: 'classic.html' }, lead(null, 'info'), h('div.txt', null, h('div.t', null, 'Extras and car rules'), h('div.b', null, 'The full booking details on the first version of this site')), icon('arrow_forward', 's')))))),
+      section('More', group(h('div.cell', { 'data-k': 'page:extras' }, h('a.row', { href: 'classic.html' }, lead(null, 'info'), h('div.txt', null, h('div.t', null, 'Extras and car rules'), h('div.b', null, 'The full booking details on the first version of this site')), icon('arrow_forward', 's'))),
+        me.on && h('div.cell', null, h('button.row', { onclick: me.sheet }, lead(null, 'group'), h('div.txt', null, h('div.t', null, 'Trip study'), h('div.b', null, me.joined() ? `Saving your taps as ${me.name()}` : 'Off for you. Tap to join')), icon('arrow_forward', 's')))))),
   ];
 }
 
@@ -357,22 +367,30 @@ function go(t) {
 $('#tab-today').onclick = () => go('today'); $('#tab-itinerary').onclick = () => go('itinerary');
 $('.tabs').addEventListener('keydown', e => { if (['ArrowLeft', 'ArrowRight'].includes(e.key)) { go(tab === 'today' ? 'itinerary' : 'today'); $(`#tab-${tab}`).focus(); } });
 
+/* ---------- the trip study ---------- */
+const me = study({
+  url: `${API}/events`, on: RECORD, h, changed: () => render(),
+  moment() { const d = today(), s = real(d).filter(x => x.status !== 'cancelled')[nextIndex(d)], c = clock(); return s ? { now: s.id, away: Math.round((Date.parse(`${d.date}T${s.time}Z`) - Date.parse(`${c.date}T${c.time}Z`)) / 6e4) } : {}; },
+  spots() { const d = today(); return [...real(d).map(s => ({ ...place(s.kind === 'flight' ? s.from ?? s.place : s.place), k: `stop:${s.id}` })), ...trip.bookings.map(b => ({ ...place(b.place), k: `booking:${b.id}` }))]; },
+});
+
 /* ---------- data ---------- */
-let etag;
+let etag, lost = false;
 async function sync() {
   if (!API) return;
   try {
     const r = await fetch(API, { headers: etag ? { 'If-None-Match': etag } : {}, cache: 'no-store', signal: AbortSignal.timeout(9000) });
     const was = live; live = r.ok || r.status === 304;
-    if (r.ok) { trip = await r.json(); etag = r.headers.get('ETag'); store.set('trip', trip); render(); } else if (was !== live) stamp();
-  } catch { if (live) { live = false; stamp(); } }
+    if (live && lost) { lost = false; me.log('online'); }
+    if (r.ok) { const had = trip.updatedAt; trip = await r.json(); if (trip.updatedAt !== had) me.log('update', null, Math.max(0, (Date.now() - new Date(trip.updatedAt)) / 1000)); etag = r.headers.get('ETag'); store.set('trip', trip); render(); } else if (was !== live) stamp();
+  } catch { if (!lost) { lost = true; me.log('offline'); } if (live) { live = false; stamp(); } }
 }
 const saved = await fetch('trip.json').then(r => r.json()).catch(() => null), last = API ? store.get('trip') : null;
 trip = last && (!saved || last.updatedAt > saved.updatedAt) ? last : saved;
 if (!trip) $('#stamp').textContent = 'The plan could not load. Check your connection and reload.';
 else {
   if (tab === 'itinerary') open.add(`day-${today().date}`);
-  render(); sync();
+  render(); me.start(performance.now()); sync();
   setInterval(() => { if (document.hidden) return; const d = today(); drawn !== key(d) ? render() : stamp(); sync(); }, 60_000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
 }

@@ -2,6 +2,8 @@
 // Everything `describe` publishes is generated from the tables below, so the docs
 // Muse reads and the rules it is held to cannot drift apart.
 
+import { EVENTS } from './events.js';
+
 export const ICONS = ['flight', 'flight_land', 'directions_car', 'directions_boat', 'local_taxi', 'traffic', 'toll', 'local_gas_station', 'hotel', 'key', 'luggage', 'restaurant', 'local_cafe', 'local_bar', 'nightlife', 'celebration', 'music_note', 'beach_access', 'waves', 'pool', 'spa', 'sailing', 'kayaking', 'surfing', 'scuba_diving', 'hiking', 'landscape', 'forest', 'park', 'water_drop', 'museum', 'church', 'attractions', 'shopping_bag', 'checkroom', 'photo_camera', 'payments', 'credit_card', 'currency_exchange', 'confirmation_number', 'passport', 'medication', 'phone_in_talk', 'group', 'person', 'pets', 'schedule', 'event', 'info', 'warning', 'sunny', 'cloud', 'rainy', 'thunderstorm', 'air', 'wb_twilight', 'bedtime', 'language', 'location_on'];
 export const TONES = ['info', 'good', 'caution', 'urgent'];
 export const IMAGES = ['cayo-levantado', 'el-limon', 'los-haitises', 'macao', 'playa-bonita', 'saona', 'sd-apartment', 'zona-colonial', 'bavaro'];
@@ -72,6 +74,7 @@ const WIDGETS = {
   chart: ['One series of bars, with a sentence saying what it shows', { title, unit: [text(8)], summary: [text(60), 1], bars: [list(bar, 3, 12), 1] }],
   note: ['One or two sentences explaining why the plan looks like it does', { text: [text(170), 1] }],
   photo: ['A large photo with a caption', { image: [image, 1], label: [text(24)], title: [text(40), 1], body: [text(90)] }],
+  ask: ['One tap question for the trip study, shown only to people who joined it. Ask at most one a day, and use a new id for each question', { question: [text(80), 1], options: [list(text(24), 2, 4), 1] }],
   forecast: ['Live rain chart and temperatures for the day. You only choose where it goes', { insight: [text(170)] }],
 };
 const widgetTypes = Object.fromEntries(Object.entries(WIDGETS).map(([k, [use, f]]) => [k, { use, type: obj({ type: [oneOf([k]), 1], ...place_time, ...f }) }]));
@@ -154,6 +157,7 @@ const RUN = {
     }
     const v = { id: op.id, ...c.type(op.value, op.kind, ctx) };
     if (v.until && v.until <= v.time) bad(`${op.kind}.until must be later than time`);
+    if (v.type === 'ask' && arr[i] && JSON.stringify([arr[i].question, arr[i].options]) !== JSON.stringify([v.question, v.options])) bad(`"${op.id}" may already have answers. Use a new id for a different question`);
     i >= 0 ? arr[i] = v : arr.push(v);
     arr.sort(byTime);
     return `${op.kind} ${op.id} ${i >= 0 ? 'replaced' : 'added'}`;
@@ -207,6 +211,13 @@ export function describe(state) {
   return {
     what: `A phone dashboard for a group trip, ${state.days[0].date} to ${state.days.at(-1).date}. You supply facts; the page owns layout, colour, order and motion. The page is public, so never send full confirmation codes, card numbers or passport details.`,
     call: { read: { op: 'get', date: 'YYYY-MM-DD (omit for a short overview)' }, write: { ops: ['1 to 20 operations, applied all or nothing'], dryRun: 'true checks without saving' }, undo: { op: 'undo', note: 'reverts the last write, up to 20 back' }, brief: { op: 'brief', date: 'YYYY-MM-DD (omit for today)', note: 'everything you need to write the top cards: the time now, next stop, weather and sea at each stop, money due, open bookings, tomorrow, and which cards are stale' } },
+    study: {
+      what: 'How the group uses the page, from people who joined. Private: only your key can read it, so never put it on the page or in the group chat.',
+      report: '{op:"report", date?, person?}. Counted and ready to write up: people, group, items, how fast your updates reached them, answers, taps that did nothing.',
+      events: '{op:"events", date?, person?, type?, page?}. Every single event, 300 a page.', changes: '{op:"changes", date?, page?}. Everything you changed and when, 20 a page.',
+      rename: '{op:"rename", from, to}. Fixes a misspelt name or joins two together.', forget: '{op:"forget", person}. Deletes all their data for good. Only when that person asks.',
+      types: EVENTS, context: 'Each event also has the current or next stop and the minutes until it starts, negative once it has started. Times are Dominican.',
+    },
     operations: {
       set: '{op:"set", kind, date, id, value}. Creates or updates. For an existing stop, day or booking, send only the fields that change, and null to clear one. Other kinds are replaced whole.',
       move: '{op:"move", id, date?, time?}. Changes when a stop happens.',

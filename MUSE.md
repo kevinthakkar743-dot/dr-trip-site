@@ -20,6 +20,14 @@ Today is one page in time order: the cards Muse writes at the top, then the day 
 > - **9 PM:** prepare tomorrow the same way.
 > - **At once** when one of us tells you something: a booking, a delay, a change of plan.
 >
+> **The trip study.** The page also records how the five of us use it: taps, what was on screen and for how long, visits, taps that did nothing, how fast your updates reached each phone, and, for people who agreed, whether they were at the planned stop. Only people who typed their name and joined are in it.
+> - `{"op":"report"}` gives it already counted. Add `date` or `person` to narrow it. `{"op":"events"}` gives every single event, and `{"op":"changes"}` gives everything you changed and when.
+> - To learn why, not just what, add one `ask` widget a day: a short question with 2 to 4 answers, placed when people are likely to look.
+> - **10 PM:** read today's report and send Kevin, privately, three things you noticed, the numbers behind each, and one change to try tomorrow.
+> - **Jan 2:** write Kevin the full report: how it was done and who joined, how use followed the day and the places, which of your updates were seen in time and acted on, how each person used it, what was ignored or confusing, what people answered, limits, and what to design next.
+> - Give counts such as "3 of 5", keep what happened apart from what you think it means, and say when the data is too thin. Report Kevin separately, since Kevin also built the page.
+> - Never put anyone's activity on the page or in the group chat. If someone asks you to delete their data, use `forget`, and tell them to turn it off at the bottom of Itinerary.
+>
 > Rules:
 > - Only post what one of us told you or what you checked at the source. If you cannot confirm it, leave it out.
 > - When a plan changes, change the stop itself with `move` or `set`. Do not describe the change in a card and leave the stop wrong. A stop shows an icon and type from its `kind`, its time and its title. The `note` opens on tap, so the title must make sense alone, and anything urgent belongs in a card.
@@ -56,7 +64,7 @@ Today is one page in time order: the cards Muse writes at the top, then the day 
 | Which of the listed icons, photos and tones | Colour, which only ever appears on the small chip |
 | Hiding the map, weather or overnight line for a day | How each part looks |
 
-Widget types: `list`, `tiles`, `chart`, `note`, `photo`, `forecast`. Per day: 6 cards, 10 stops, 4 widgets. Text over its limit is refused, not cut off. A batch saves completely or not at all.
+Widget types: `list`, `tiles`, `chart`, `note`, `photo`, `forecast`, `ask`. Per day: 6 cards, 10 stops, 4 widgets. Text over its limit is refused, not cut off. A batch saves completely or not at all.
 
 ## Deploy
 
