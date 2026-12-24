@@ -261,16 +261,52 @@ a{color:inherit}
 .dmetric .ico{color:#FFB0BE;width:15px;height:15px}
 .dmetric b{font-weight:600;color:#fff}
 
-/* vertical dashed timeline with icon nodes */
-.tl2{position:relative;display:grid;gap:14px}
-.tl-row{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
-.tl-row::before{content:"";position:absolute;left:19px;top:44px;bottom:-18px;border-left:1.5px dashed var(--line)}
+/* vertical dashed timeline with distinct Flight / Stay / Transit / Numbered Excursion tiers */
+.tl2{position:relative;display:grid;gap:10px}
+.tl-row{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:start}
+.tl-row::before{content:"";position:absolute;left:18px;top:36px;bottom:-14px;border-left:1.5px dashed var(--line)}
 .tl-row:last-child::before{display:none}
-.tl-node{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1.5px solid var(--line-2);box-shadow:var(--sh-1);margin-top:10px;position:relative;z-index:1}
-.tl-node .ico{width:18px;height:18px}
+.tl-row.is-transit::before{top:-12px;bottom:-12px}
+.tl-row.is-transit:first-child::before{top:14px}
+.tl-row.is-transit:last-child::before{bottom:50%}
 
-/* unified timeline card (activity, stay, transit, flight) */
-.scard{border-radius:var(--r-l);background:var(--bg);box-shadow:var(--sh-3);border:1px solid var(--line-2);padding:16px 18px;display:grid;gap:12px;cursor:pointer;text-align:left;width:100%;position:relative;transition:box-shadow 180ms var(--ease-out),transform 160ms var(--ease-out),border-color 180ms ease}
+/* left rail nodes */
+.tl-node{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;margin-top:6px;position:relative;z-index:1;box-shadow:var(--sh-1)}
+.tl-node .ico{width:17px;height:17px}
+.tl-node.flight{background:#EAF2FE;color:var(--cat-move)}
+.tl-node.stay{background:#F1ECFE;color:#5B34C9}
+.tl-pin{width:34px;height:40px;display:grid;place-items:center;margin:8px auto 0;position:relative;z-index:1}
+.tl-pin svg{width:32px;height:38px;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.18))}
+.tl-pin span{position:absolute;top:7px;left:0;right:0;text-align:center;color:#fff;font-size:13px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+
+/* compact flight & stay horizontal strips */
+.sbar{border-radius:var(--r-m);background:var(--bg-2);border:1px solid var(--line-2);padding:11px 14px;display:grid;gap:6px;cursor:pointer;text-align:left;width:100%;transition:background-color 160ms ease,border-color 160ms ease,transform 150ms var(--ease-out)}
+.sbar:active{transform:scale(.99)}
+@media (hover:hover) and (pointer:fine){.sbar:hover{background:var(--bg);border-color:var(--line);box-shadow:var(--sh-1)}}
+.sbar.active{box-shadow:0 0 0 2px var(--ink),var(--sh-1);background:var(--bg)}
+.sbar.now-stop{border-color:var(--coral);box-shadow:0 0 0 2px rgba(255,56,92,.22)}
+.sbar-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sbar-main{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.sbar-ttl{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.sbar-code{font-size:12px;font-weight:600;color:var(--ink-2);background:var(--bg);border:1px solid var(--line-2);padding:2px 8px;border-radius:var(--r-pill)}
+.sbar-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.sbar-when{font-size:13px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sbar-sub{font-size:13px;color:var(--ink-2);line-height:1.4;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* inline drive / transit connector (lightweight, unmistakably transit) */
+.tconn{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 6px 4px;border-radius:var(--r-s);cursor:pointer;color:var(--ink-2);font-size:13px;line-height:1.35;transition:background-color 150ms ease}
+@media (hover:hover) and (pointer:fine){.tconn:hover{background:var(--bg-2);color:var(--ink)}}
+.tconn.active{background:#F5F9FF;color:var(--ink)}
+.tconn.now-stop{background:#FFF4F6;color:var(--ink)}
+.tconn-info{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0;flex:1}
+.tconn-info .ico{width:15px;height:15px;color:var(--cat-move);flex:none}
+.tconn-info b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.tconn-info .sep{color:var(--ink-3)}
+.tconn-info .tname{color:var(--ink-2);font-weight:500}
+.tconn-acts{display:flex;align-items:center;gap:6px;flex:none}
+
+/* excursion / activity / food / beach / party card */
+.scard{border-radius:var(--r-l);background:var(--bg);box-shadow:var(--sh-3);border:1px solid var(--line-2);padding:15px 17px;display:grid;gap:11px;cursor:pointer;text-align:left;width:100%;position:relative;transition:box-shadow 180ms var(--ease-out),transform 160ms var(--ease-out),border-color 180ms ease}
 .scard:active{transform:scale(.99)}
 @media (hover:hover) and (pointer:fine){.scard:hover{box-shadow:var(--sh-2);border-color:var(--line)}}
 .scard.active{box-shadow:0 0 0 2px var(--ink),var(--sh-2)}
@@ -286,24 +322,7 @@ a{color:inherit}
 .scard-text{flex:1;min-width:0;display:grid;gap:4px}
 .scard-ttl{font-size:17px;font-weight:700;line-height:1.25;color:var(--ink)}
 .scard-sub{font-size:14px;color:var(--ink-2);line-height:1.45}
-.scard-thumb{width:76px;height:76px;border-radius:14px;object-fit:cover;flex:none;box-shadow:var(--sh-1)}
-
-/* boarding-pass route box (inspired by screenshots 1 & 2) */
-.route-box{background:var(--bg-2);border:1px solid var(--line-2);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
-.route-box.drive{background:#F5F9FF;border-color:#D5E5FB}
-.route-ep{min-width:0}
-.route-ep.r{text-align:right}
-.route-code{font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
-.route-box.drive .route-code{font-size:15px;font-weight:700}
-.route-city{font-size:12px;color:var(--ink-2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.route-mid{display:grid;justify-items:center;gap:4px;min-width:74px}
-.route-line{display:flex;align-items:center;gap:6px;width:100%;color:var(--ink-2)}
-.route-line::before,.route-line::after{content:"";flex:1;border-top:1.5px dashed var(--line)}
-.route-box.drive .route-line::before,.route-box.drive .route-line::after{border-color:#B7D2F8}
-.route-icon{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
-.route-box.drive .route-icon{background:var(--cat-move)}
-.route-icon .ico{width:14px;height:14px}
-.route-meta{font-size:11px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.scard-thumb{width:116px;height:84px;border-radius:14px;object-fit:cover;flex:none;box-shadow:var(--sh-1)}
 
 /* card footer strip */
 .scard-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--line-2)}
@@ -318,6 +337,8 @@ a{color:inherit}
 .ibtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;text-decoration:none;flex:none;transition:transform 150ms var(--ease-out),background-color 150ms ease,border-color 150ms ease,color 150ms ease}
 .ibtn:active{transform:scale(.94)}
 .ibtn .ico{width:15px;height:15px}
+.ibtn.sm{width:28px;height:28px}
+.ibtn.sm .ico{width:13px;height:13px}
 .ibtn.dir{background:#F5F9FF;border-color:#D5E5FB;color:var(--cat-move)}
 @media (hover:hover) and (pointer:fine){
   .ibtn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -1177,87 +1198,119 @@ DAYS.forEach((d,i)=>{
   </div>
   ${m.heads?`<div class="heads">${ic('i-alert')}<span>${m.heads}</span></div>`:''}
   <div class="tl2">`;
+  let stopNum=0;
+  const pinSvg=(color,num)=>`<div class="tl-pin" aria-hidden="true"><svg viewBox="0 0 32 38"><path d="M16 1C8.3 1 2 7.2 2 14.9 2 24.7 16 37 16 37s14-12.3 14-22.1C30 7.2 23.7 1 16 1z" fill="${color}"/></svg><span>${num}</span></div>`;
   d.items.forEach((it,idx)=>{
     const parts=String(it.t).split(/[–-]/).map(x=>x.trim());
     const a=parseT(parts[0]), b=parts[1]?parseT(parts[1]):null;
     const dur=(a!=null&&b!=null&&b>a)?fmtDur(b-a):null;
     const catInfo=CAT[it.c]||CAT.exp;
-    const nodeStyle=`background:${TINT[it.c]||'#F2F2F2'};color:${catInfo.c};border-color:${TINT[it.c]||'#EBEBEB'}`;
     const timePill=`<span class="scard-time">${ic('i-clock')}<span>${it.t}</span>${dur?`<span class="dur">${dur}</span>`:''}</span>`;
-    let inner='';
 
+    // 1. Flight strip (compact horizontal bar like SFO — LIH)
     if(it.flight){
       const fl=it.flight;
-      inner=`
-        <div class="scard-top">
-          <span class="scard-cat"><span class="cdot" style="background:${catInfo.c}"></span>${fl.airline} · ${fl.code}</span>
-          ${timePill}
-        </div>
-        <div class="route-box">
-          <div class="route-ep"><div class="route-code">${fl.fromCode}</div><div class="route-city">${fl.fromCity} · ${fl.dep}</div></div>
-          <div class="route-mid"><div class="route-line"><span class="route-icon">${ic('i-plane')}</span></div><span class="route-meta">${fl.dur}</span></div>
-          <div class="route-ep r"><div class="route-code">${fl.toCode}</div><div class="route-city">${fl.toCity} · ${fl.arr}</div></div>
-        </div>
-        <div class="scard-sub">${it.s}</div>
-        <div class="scard-foot">
-          <div class="scard-chips"><span class="chip-sm">${fl.meta}</span></div>
-          <div class="scard-links">
-            <a class="ibtn dir" href="${gmapsPin(it.p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="Open in Google Maps" title="Open in Google Maps">${ic('i-nav')}</a>
-            <button type="button" class="ibtn" data-detail="${d.k}:${idx}" aria-label="View details" title="View details">${ic('i-info')}</button>
+      html+=`<div class="tl-row is-flight" data-stop="${d.k}:${idx}">
+        <div class="tl-node flight">${ic('i-plane')}</div>
+        <div class="sbar" role="button" tabindex="0" data-p="${it.p}" data-stop-card="${d.k}:${idx}">
+          <div class="sbar-top">
+            <div class="sbar-main">
+              <span class="sbar-ttl">${fl.fromCode} — ${fl.toCode}</span>
+              <span class="sbar-code">${fl.code}</span>
+            </div>
+            <div class="sbar-right">
+              <span class="sbar-when">Dep ${fl.dep.replace(' EST','').replace(' AST','')} · Arr ${fl.arr.replace(' EST','').replace(' AST','')}</span>
+              <a class="ibtn sm dir" href="${gmapsPin(it.p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="Open airport in Maps" title="Google Maps">${ic('i-nav')}</a>
+              <button type="button" class="ibtn sm" data-detail="${d.k}:${idx}" aria-label="View details" title="View details">${ic('i-info')}</button>
+            </div>
           </div>
-        </div>`;
-    } else if(it.c==='move' && it.from && it.to){
-      const fName=P[it.from]?.n||it.from, tName=P[it.to]?.n||it.to;
-      const rKey=`${it.from}-${it.to}`;
-      inner=`
-        <div class="scard-top">
-          <span class="scard-cat"><span class="cdot" style="background:${catInfo.c}"></span>${it.ti}</span>
-          ${timePill}
+          <div class="sbar-sub"><span>${fl.meta}</span><span>·</span><span>${fl.dur}</span></div>
         </div>
-        <div class="route-box drive">
-          <div class="route-ep"><div class="route-code">${fName}</div><div class="route-city">Origin</div></div>
-          <div class="route-mid"><div class="route-line"><span class="route-icon">${ic(it.ic||'i-car')}</span></div><span class="route-meta" data-route="${rKey}">${dur||'Routing…'}</span></div>
-          <div class="route-ep r"><div class="route-code">${tName}</div><div class="route-city">Next stop</div></div>
-        </div>
-        <div class="scard-sub">${it.s}</div>
-        <div class="scard-foot">
-          <div class="scard-chips">${it.conf?`<span class="chip-sm">Conf ${it.conf}</span>`:''}</div>
-          <div class="scard-links">
-            <a class="ibtn dir" href="${it.mapUrl||gmapsDir(it.from,it.to)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="${it.mapUrl?'Open meeting point in Maps':'Open directions in Maps'}" title="${it.mapUrl?'Meeting point':'Directions'}">${ic('i-nav')}</a>
-            <button type="button" class="ibtn" data-detail="${d.k}:${idx}" aria-label="View details" title="View details">${ic('i-info')}</button>
-          </div>
-        </div>`;
-    } else {
-      inner=`
-        <div class="scard-top">
-          <span class="scard-cat"><span class="cdot" style="background:${catInfo.c}"></span>${catInfo.n}${it.opt?' · Optional':''}</span>
-          <div style="display:flex;align-items:center;gap:6px">${timePill}${it.opt?`<button type="button" class="x" aria-label="Hide optional stop">${ic('i-x')}</button>`:''}</div>
-        </div>
-        <div class="scard-body">
-          <div class="scard-text">
-            <div class="scard-ttl">${it.ti}</div>
-            <div class="scard-sub">${it.s}</div>
-          </div>
-          ${it.img?`<img class="scard-thumb" src="${it.img}" alt="" loading="lazy">`:''}
-        </div>
-        <div class="scard-foot">
-          <div class="scard-chips">
-            ${it.booked?`<span class="chip-sm cost">✓ ${it.booked}</span>`:''}
-            ${it.owner?`<span class="chip-sm owner">${it.owner}</span>`:''}
-            ${it.conf?`<span class="chip-sm">Conf ${it.conf}</span>`:''}
-            ${it.costLabel?`<span class="chip-sm cost" data-usd="${it.costUsd||''}">${it.costLabel}</span>`:''}
-            ${it.marine?`<span class="chip-sm ocean" data-marine-chip="${it.p}">🌊 Checking sea…</span>`:''}
-          </div>
-          <div class="scard-links">
-            ${it.stayId?`<a class="link-u" href="#${it.stayId}" onclick="event.stopPropagation()">Booking</a>`:''}
-            <a class="ibtn dir" href="${it.mapUrl||gmapsPin(it.p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="${it.mapUrl?'Open meeting point in Maps':'Open in Google Maps'}" title="${it.mapUrl?'Meeting point':'Google Maps'}">${ic('i-nav')}</a>
-            <button type="button" class="ibtn" data-detail="${d.k}:${idx}" aria-label="View details" title="View details">${ic('i-info')}</button>
-          </div>
-        </div>`;
+      </div>`;
+      return;
     }
 
-    html+=`<div class="tl-row" data-stop="${d.k}:${idx}">
-      <div class="tl-node" style="${nodeStyle}">${ic(it.ic||catInfo.i)}</div>
+    // 2. Drive / Transit connector (lightweight inline strip along dashed line)
+    if(it.c==='move'){
+      const rKey=(it.from&&it.to)?`${it.from}-${it.to}`:'';
+      const dirHref=it.mapUrl||((it.from&&it.to)?gmapsDir(it.from,it.to):gmapsPin(it.p));
+      html+=`<div class="tl-row is-transit" data-stop="${d.k}:${idx}">
+        <div></div>
+        <div class="tconn" role="button" tabindex="0" data-p="${it.p}" data-stop-card="${d.k}:${idx}">
+          <div class="tconn-info">
+            ${ic(it.ic||'i-car')}
+            <b${rKey?` data-route="${rKey}"`:''}>${dur||it.t}</b>
+            ${dur?`<span class="sep">·</span><span>${it.t}</span>`:''}
+            <span class="sep">·</span>
+            <span class="tname">${it.ti}</span>
+            ${it.conf?`<span class="chip-sm">Conf ${it.conf}</span>`:''}
+          </div>
+          <div class="tconn-acts">
+            <a class="ibtn sm dir" href="${dirHref}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="${it.mapUrl?'Open meeting point in Maps':'Open directions in Maps'}" title="${it.mapUrl?'Meeting point':'Directions'}">${ic('i-nav')}</a>
+            <button type="button" class="ibtn sm" data-detail="${d.k}:${idx}" aria-label="View details" title="View details">${ic('i-info')}</button>
+          </div>
+        </div>
+      </div>`;
+      return;
+    }
+
+    // 3. Stay strip (compact Check in / Check out bar)
+    if(it.c==='stay'){
+      const isOut=/check\s*out/i.test(it.ti);
+      const actionTag=isOut?'Check out':(/check\s*in|yours|held/i.test(it.ti)?'Check in':'Stay');
+      html+=`<div class="tl-row is-stay" data-stop="${d.k}:${idx}">
+        <div class="tl-node stay">${ic(it.ic||'i-home')}</div>
+        <div class="sbar" role="button" tabindex="0" data-p="${it.p}" data-stop-card="${d.k}:${idx}">
+          <div class="sbar-top">
+            <div class="sbar-main">
+              <span class="sbar-ttl">${it.ti}</span>
+              ${it.booked?`<span class="chip-sm cost">✓ ${it.booked}</span>`:''}
+              ${it.conf?`<span class="chip-sm">Conf ${it.conf}</span>`:''}
+            </div>
+            <div class="sbar-right">
+              <span class="sbar-when">${actionTag} · ${it.t}</span>
+              ${it.stayId?`<a class="link-u" href="#${it.stayId}" onclick="event.stopPropagation()">Booking</a>`:''}
+              <a class="ibtn sm dir" href="${gmapsPin(it.p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="Open in Google Maps" title="Google Maps">${ic('i-nav')}</a>
+              <button type="button" class="ibtn sm" data-detail="${d.k}:${idx}" aria-label="View details" title="View details">${ic('i-info')}</button>
+            </div>
+          </div>
+          <div class="sbar-sub"><span>${it.s}</span></div>
+        </div>
+      </div>`;
+      return;
+    }
+
+    // 4. Numbered Excursion / Beach / Food / Party card
+    stopNum++;
+    const inner=`
+      <div class="scard-top">
+        <span class="scard-cat"><span class="cdot" style="background:${catInfo.c}"></span>${catInfo.n}${it.opt?' · Optional':''}</span>
+        <div style="display:flex;align-items:center;gap:6px">${timePill}${it.opt?`<button type="button" class="x" aria-label="Hide optional stop">${ic('i-x')}</button>`:''}</div>
+      </div>
+      <div class="scard-body">
+        <div class="scard-text">
+          <div class="scard-ttl">${it.ti}</div>
+          <div class="scard-sub">${it.s}</div>
+        </div>
+        ${it.img?`<img class="scard-thumb" src="${it.img}" alt="" loading="lazy">`:''}
+      </div>
+      <div class="scard-foot">
+        <div class="scard-chips">
+          ${it.booked?`<span class="chip-sm cost">✓ ${it.booked}</span>`:''}
+          ${it.owner?`<span class="chip-sm owner">${it.owner}</span>`:''}
+          ${it.conf?`<span class="chip-sm">Conf ${it.conf}</span>`:''}
+          ${it.costLabel?`<span class="chip-sm cost" data-usd="${it.costUsd||''}">${it.costLabel}</span>`:''}
+          ${it.marine?`<span class="chip-sm ocean" data-marine-chip="${it.p}">🌊 Checking sea…</span>`:''}
+        </div>
+        <div class="scard-links">
+          ${it.stayId?`<a class="link-u" href="#${it.stayId}" onclick="event.stopPropagation()">Booking</a>`:''}
+          <a class="ibtn dir" href="${it.mapUrl||gmapsPin(it.p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="${it.mapUrl?'Open meeting point in Maps':'Open in Google Maps'}" title="${it.mapUrl?'Meeting point':'Google Maps'}">${ic('i-nav')}</a>
+          <button type="button" class="ibtn" data-detail="${d.k}:${idx}" aria-label="View details" title="View details">${ic('i-info')}</button>
+        </div>
+      </div>`;
+
+    html+=`<div class="tl-row is-stop" data-stop="${d.k}:${idx}">
+      ${pinSvg(catInfo.c,stopNum)}
       <div class="scard${it.opt?' ghost':''}" role="button" tabindex="0" data-p="${it.p}" data-stop-card="${d.k}:${idx}">${inner}</div>
     </div>`;
   });
@@ -1290,8 +1343,8 @@ left.addEventListener('click',e=>{
     if(card){$$('.scard.active').forEach(a=>a.classList.remove('active'));card.classList.add('active');card.scrollIntoView({behavior:'smooth',block:'center'});if(P[card.dataset.p])focusPin(card.dataset.p);}
     return;
   }
-  const sc=e.target.closest('.scard');
-  if(sc&&!sc.closest('.dyn')){$$('.scard.active').forEach(a=>a.classList.remove('active'));sc.classList.add('active');if(P[sc.dataset.p])focusPin(sc.dataset.p);}
+  const sc=e.target.closest('.scard,.sbar,.tconn');
+  if(sc&&!sc.closest('.dyn')){$$('.scard.active,.sbar.active,.tconn.active').forEach(a=>a.classList.remove('active'));sc.classList.add('active');if(P[sc.dataset.p])focusPin(sc.dataset.p);}
 });
 
 /* ---------- stop detail modal (with live Weather, Marine, FX & Wikipedia) ---------- */
@@ -1436,7 +1489,7 @@ function updateClockAndUpNext(){
         <button type="button" class="ibtn" data-detail="${target.d.k}:${target.idx}" aria-label="View details" title="View details">${ic('i-info')}</button>
       </div>
     </div>`;
-  $$('.scard.now-stop').forEach(el=>el.classList.remove('now-stop'));
+  $$('.now-stop').forEach(el=>el.classList.remove('now-stop'));
   if(isLive){const cur=$(`[data-stop-card="${target.d.k}:${target.idx}"]`);if(cur)cur.classList.add('now-stop');}
 }
 updateClockAndUpNext();
@@ -1582,7 +1635,7 @@ async function hydrateRoutes(){
         const mi=Math.round(km*0.621371);
         const min=Math.round(r.duration/60);
         liveData.routes[leg.key]={km,mi,min};
-        $$(`[data-route="${leg.key}"]`).forEach(el=>el.textContent=`${km} km · ~${fmtDur(min)}`);
+        $$(`[data-route="${leg.key}"]`).forEach(el=>el.textContent=`~${fmtDur(min)} · ${km} km`);
       }
     }catch(_){}
   }));
@@ -1640,7 +1693,7 @@ LABELS.forEach(L=>{const e=document.createElement('span');e.className=L.cl;e.tex
 Object.entries(P).forEach(([k,p])=>{
   const b=document.createElement('button');b.className='pin'+(p.c==='stay'?' stay':'');b.dataset.k=k;b.dataset.c=p.c;b.dataset.lon=p.lon;b.dataset.lat=p.lat;b.setAttribute('aria-label',p.n);
   b.innerHTML=`<span class="dot" style="background:${CAT[p.c].c}">${ic(CAT[p.c].i)}</span><span class="lbl">${p.c==='stay'?`${p.n}<small>${p.lab}</small>`:''}</span>`;
-  b.addEventListener('click',()=>{focusPin(k);const it=$(`.scard[data-p="${k}"]`)||$(`.item[data-p="${k}"]`);if(it){$$('.scard.active,.item.active').forEach(a=>a.classList.remove('active'));it.classList.add('active');it.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})}});
+  b.addEventListener('click',()=>{focusPin(k);const it=$(`[data-stop-card][data-p="${k}"]`)||$(`.item[data-p="${k}"]`);if(it){$$('.scard.active,.sbar.active,.tconn.active,.item.active').forEach(a=>a.classList.remove('active'));it.classList.add('active');it.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})}});
   pinsEl.appendChild(b);
 });
 let vb=[0,0,W,H];
