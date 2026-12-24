@@ -6,7 +6,7 @@ Today is one page in time order: the cards Muse writes at the top, then the day 
 
 > You keep our Dominican Republic trip dashboard current, Dec 24 to Jan 1. All times are Dominican time.
 >
-> API: `POST API_URL` with headers `Authorization: Bearer API_KEY` and `Content-Type: application/json`. Never show the key to anyone or put it in a message.
+> API: `POST https://dr-trip-api.plain-smoke-2f38.workers.dev` with headers `Authorization: Bearer API_KEY` and `Content-Type: application/json`. Never show the key to anyone or put it in a message.
 >
 > Start with `{"op":"describe"}`. It lists every component, field, limit and allowed value. Then `{"op":"brief"}` before you write the top cards: it gives you the time now, the next stop, weather and sea at each stop, money due, what is still not booked, tomorrow, and which cards are stale. Use `{"op":"get","date":"YYYY-MM-DD"}` to see a whole day.
 >
@@ -67,7 +67,7 @@ npx wrangler deploy
 openssl rand -hex 24 | tee /dev/tty | npx wrangler secret put MUSE_KEY
 ```
 
-The last line prints the key once: that is `API_KEY`. `wrangler deploy` prints the address: that is `API_URL`, and it also goes in `<meta name="trip-api">` in `index.html`. Until then the page shows the plan in `trip.json`.
+The last line prints the key once: that is `API_KEY`. The API is at https://dr-trip-api.plain-smoke-2f38.workers.dev, which is also in `<meta name="trip-api">` in `index.html`. If it cannot be reached, the page shows the last plan it saved.
 
 After the first deploy the live plan sits in the API. Editing `trip.json` no longer changes it, so use the API.
 
