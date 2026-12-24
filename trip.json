@@ -1,0 +1,1054 @@
+{
+ "title": "Dominican Republic",
+ "updatedAt": "2026-12-24T18:41:43.018Z",
+ "places": {
+  "jfk": {
+   "name": "JFK airport",
+   "lat": 40.6413,
+   "lon": -73.7781
+  },
+  "mco": {
+   "name": "Orlando airport",
+   "lat": 28.4312,
+   "lon": -81.3081
+  },
+  "ewr": {
+   "name": "Newark airport",
+   "lat": 40.6895,
+   "lon": -74.1745
+  },
+  "sdq": {
+   "name": "SDQ airport",
+   "lat": 18.43,
+   "lon": -69.669
+  },
+  "puj": {
+   "name": "PUJ airport",
+   "lat": 18.567,
+   "lon": -68.363
+  },
+  "sd": {
+   "name": "Colette Apartment",
+   "lat": 18.474,
+   "lon": -69.885
+  },
+  "lt": {
+   "name": "Oasis condo",
+   "lat": 19.318,
+   "lon": -69.525
+  },
+  "pc": {
+   "name": "Four Points",
+   "lat": 18.552,
+   "lon": -68.378
+  },
+  "w": {
+   "name": "W Punta Cana",
+   "lat": 18.79,
+   "lon": -68.548
+  },
+  "zona-colonial": {
+   "name": "Zona Colonial",
+   "lat": 18.4735,
+   "lon": -69.8835
+  },
+  "tres-ojos": {
+   "name": "Los Tres Ojos",
+   "lat": 18.49,
+   "lon": -69.845
+  },
+  "cava": {
+   "name": "El Mesón de la Cava",
+   "lat": 18.455,
+   "lon": -69.91
+  },
+  "bayahibe": {
+   "name": "Scuba & Chill, Bayahibe",
+   "lat": 18.3682603,
+   "lon": -68.8393872
+  },
+  "catalina": {
+   "name": "Catalina Island",
+   "lat": 18.355,
+   "lon": -69.03
+  },
+  "samana-port": {
+   "name": "Samaná port",
+   "lat": 19.205,
+   "lon": -69.336
+  },
+  "haitises": {
+   "name": "Los Haitises",
+   "lat": 19.07,
+   "lon": -69.56
+  },
+  "cayo": {
+   "name": "Cayo Levantado",
+   "lat": 19.165,
+   "lon": -69.27
+  },
+  "limon": {
+   "name": "Salto El Limón",
+   "lat": 19.27,
+   "lon": -69.44
+  },
+  "saona": {
+   "name": "Saona Island",
+   "lat": 18.16,
+   "lon": -68.72
+  },
+  "ojos": {
+   "name": "Ojos Indígenas",
+   "lat": 18.505,
+   "lon": -68.37
+  },
+  "juanillo": {
+   "name": "Juanillo Beach",
+   "lat": 18.465,
+   "lon": -68.395
+  },
+  "macao": {
+   "name": "Macao Beach",
+   "lat": 18.765,
+   "lon": -68.515
+  },
+  "bonita": {
+   "name": "Playa Bonita",
+   "lat": 19.32,
+   "lon": -69.575
+  },
+  "bavaro": {
+   "name": "Bávaro Beach",
+   "lat": 18.7,
+   "lon": -68.43
+  }
+ },
+ "days": [
+  {
+   "date": "2026-12-24",
+   "title": "Fly to Santo Domingo",
+   "base": "sd",
+   "weather": "zona-colonial",
+   "stops": [
+    {
+     "id": "fly-out",
+     "time": "20:40",
+     "title": "JetBlue 409 to Santo Domingo",
+     "kind": "flight",
+     "place": "sdq",
+     "from": "jfk",
+     "mins": 237,
+     "status": "booked",
+     "note": "Kevin is booked. Lands 1:37 AM on Dec 25.",
+     "flight": {
+      "code": "JetBlue 409",
+      "from": "JFK",
+      "to": "SDQ",
+      "dep": "8:40 PM",
+      "arr": "1:37 AM",
+      "note": "3 hr 57 min, lands Fri Dec 25"
+     },
+     "details": [
+      "The other four planned to match this flight. Check that everyone has a seat."
+     ],
+     "insight": "The apartment is booked from tonight so it is ready when you land in the middle of the night."
+    }
+   ],
+   "widgets": [],
+   "cards": [
+    {
+     "id": "late-checkin",
+     "time": "14:00",
+     "label": "Needs you now",
+     "icon": "phone_in_talk",
+     "tone": "caution",
+     "title": "Tell Roxana you arrive around 3 AM",
+     "body": "Ask how late check-in works and where to park the SUV."
+    },
+    {
+     "id": "hertz-dropoff",
+     "time": "14:30",
+     "label": "Needs you now",
+     "icon": "directions_car",
+     "tone": "urgent",
+     "title": "Move the Hertz drop-off to 1:30 PM",
+     "body": "It is booked for 4:30 PM on Jan 1, after your 4:23 PM flight. Add B6 409 to the reservation too.",
+     "link": {
+      "label": "Call Hertz SDQ",
+      "url": "tel:+18092215333,206"
+     }
+    },
+    {
+     "id": "dive-cash",
+     "time": "15:00",
+     "until": "20:40",
+     "tone": "caution",
+     "icon": "payments",
+     "label": "Before you fly",
+     "title": "Pack $505 in US cash",
+     "body": "Scuba & Chill takes the balance in dollars at the meeting point on Saturday."
+    },
+    {
+     "id": "late-landing",
+     "time": "20:40",
+     "tone": "info",
+     "icon": "bedtime",
+     "label": "Late landing",
+     "title": "You land at 1:37 AM",
+     "body": "Hertz at SDQ is open 24 hours. Then it is 30 to 40 min to the apartment."
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "title": "Christmas in the Zona Colonial",
+   "base": "sd",
+   "weather": "zona-colonial",
+   "stops": [
+    {
+     "id": "hertz-pickup",
+     "time": "01:37",
+     "title": "Land at SDQ and pick up the SUV",
+     "kind": "drive",
+     "place": "sd",
+     "from": "sdq",
+     "mins": 40,
+     "end": "02:30",
+     "status": "booked",
+     "conf": "••••8125",
+     "note": "Counter is open 24 hours. Drive straight to the apartment.",
+     "details": [
+      "The most rested person drives.",
+      "Bring your driver’s license, the credit card and your passport."
+     ],
+     "links": [
+      {
+       "label": "Call Hertz SDQ",
+       "url": "tel:+18092215333,206"
+      }
+     ]
+    },
+    {
+     "id": "checkin-sd",
+     "time": "03:00",
+     "title": "Check in at Colette Apartment",
+     "kind": "stay",
+     "place": "sd",
+     "status": "booked",
+     "conf": "••••3AP8",
+     "image": "sd-apartment",
+     "note": "Drop bags and sleep in."
+    },
+    {
+     "id": "zona-walk",
+     "time": "10:30",
+     "title": "Zona Colonial walk",
+     "kind": "sight",
+     "place": "zona-colonial",
+     "end": "13:00",
+     "status": "planned",
+     "image": "zona-colonial",
+     "note": "Parque Colón, Calle Las Damas, the cathedral and the Alcázar de Colón.",
+     "insight": "Everything is close by today, so leave the car parked and walk after a slow morning."
+    },
+    {
+     "id": "tres-ojos",
+     "time": "14:30",
+     "title": "Los Tres Ojos lagoons",
+     "kind": "nature",
+     "place": "tres-ojos",
+     "end": "16:30",
+     "status": "planned",
+     "note": "Three open-air cave lagoons and a raft to the fourth. No swimming.",
+     "details": [
+      "15 to 25 min by taxi or car."
+     ]
+    },
+    {
+     "id": "cava-dinner",
+     "time": "20:30",
+     "title": "Dinner at El Mesón de la Cava",
+     "kind": "food",
+     "place": "cava",
+     "status": "booked",
+     "owner": "Vinayak",
+     "note": "Table for 5 inside the cave, held for 10 minutes.",
+     "details": [
+      "The terrace and garden are semi-formal and casual.",
+      "Tell the waiter about allergies. If you paid a deposit, ask for it to come off the bill.",
+      "No selfie lights. Pro cameras need approval first."
+     ],
+     "links": [
+      {
+       "label": "Website",
+       "url": "https://elmesondelacava.com/"
+      }
+     ],
+     "insight": "The table is held for 10 minutes. Be at the cave by 8:40 PM or it may go."
+    }
+   ],
+   "widgets": [
+    {
+     "id": "forecast",
+     "type": "forecast",
+     "time": "10:00"
+    }
+   ],
+   "cards": [
+    {
+     "id": "book-haitises",
+     "time": "09:00",
+     "label": "Needs you now",
+     "icon": "sailing",
+     "tone": "urgent",
+     "title": "Book the Los Haitises boat for Sunday",
+     "body": "Rahul is booking for 5 on Viator, with Cayo Levantado included.",
+     "link": {
+      "label": "Tour on Viator",
+      "url": "https://www.viator.com/tours/Dominican-Republic/Bokun-Free-Product-October-2026/d32-69321P1240"
+     }
+    },
+    {
+     "id": "holiday-hours",
+     "time": "10:00",
+     "until": "16:30",
+     "tone": "info",
+     "icon": "schedule",
+     "label": "Holiday hours",
+     "title": "Sites may close early today",
+     "body": "It is Christmas Day. Check opening times before you set out."
+    },
+    {
+     "id": "cave-dress",
+     "time": "19:30",
+     "until": "20:40",
+     "tone": "caution",
+     "icon": "checkroom",
+     "label": "Dress code",
+     "title": "Dinner is formal or semi-formal",
+     "body": "No t-shirts, flip-flops, low necklines, sheer fabric or high slits inside the cave."
+    }
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "title": "Catalina dive, then Las Terrenas",
+   "base": "lt",
+   "weather": "catalina",
+   "stops": [
+    {
+     "id": "drive-bayahibe",
+     "time": "07:30",
+     "title": "Drive to Bayahibe",
+     "kind": "drive",
+     "place": "bayahibe",
+     "from": "sd",
+     "mins": 110,
+     "end": "09:20",
+     "note": "Check out first, bags in the trunk. Leave on time for the dive.",
+     "links": [
+      {
+       "label": "Meeting point",
+       "url": "https://maps.app.goo.gl/cbEEuqHwawBtXftV6?g_st=com.google.maps.preview.copy"
+      }
+     ]
+    },
+    {
+     "id": "catalina-dive",
+     "time": "09:45",
+     "title": "Catalina Island dive",
+     "kind": "dive",
+     "place": "catalina",
+     "from": "bayahibe",
+     "end": "16:00",
+     "status": "booked",
+     "owner": "Kevin",
+     "note": "Five divers with Scuba & Chill.",
+     "due": {
+      "usd": 505,
+      "label": "US cash, scuba balance"
+     },
+     "details": [
+      "Total $805, with the $300 deposit already paid. The deposit is non-refundable.",
+      "Meet at the Bayahibe meeting point, not the island."
+     ],
+     "links": [
+      {
+       "label": "Meeting point",
+       "url": "https://maps.app.goo.gl/cbEEuqHwawBtXftV6?g_st=com.google.maps.preview.copy"
+      },
+      {
+       "label": "Call the shop",
+       "url": "tel:+18492180207"
+      }
+     ]
+    },
+    {
+     "id": "drive-terrenas",
+     "time": "16:15",
+     "title": "Drive to Las Terrenas",
+     "kind": "drive",
+     "place": "lt",
+     "from": "bayahibe",
+     "mins": 185,
+     "end": "19:20",
+     "note": "Cash tolls in pesos. The last stretch is after dark.",
+     "insight": "The drive north starts right after the dive so you arrive with time to spare before check-in closes."
+    },
+    {
+     "id": "checkin-lt",
+     "time": "19:30",
+     "title": "Check in at the Oasis condo",
+     "kind": "stay",
+     "place": "lt",
+     "status": "booked",
+     "conf": "••••JBWF",
+     "image": "playa-bonita",
+     "note": "Free parking, mini pool, beach from the grounds."
+    }
+   ],
+   "widgets": [
+    {
+     "id": "forecast",
+     "type": "forecast",
+     "time": "09:00"
+    }
+   ],
+   "cards": [
+    {
+     "id": "dive-cash",
+     "time": "07:00",
+     "until": "10:00",
+     "tone": "caution",
+     "icon": "payments",
+     "label": "Cash today",
+     "title": "Bring $505 in US cash",
+     "body": "$101 per diver, paid at the Scuba & Chill meeting point."
+    },
+    {
+     "id": "pay-limon",
+     "time": "08:00",
+     "label": "Needs you now",
+     "icon": "payments",
+     "tone": "urgent",
+     "title": "Pay $249.95 for El Limón",
+     "body": "The TripAdvisor balance for Monday’s horseback ride is due today.",
+     "link": {
+      "label": "TripAdvisor",
+      "url": "https://www.tripadvisor.com/AttractionProductReview-g147288-d34777842-Horseback_riding_to_Salto_El_Limon_Lunch_Las_Terrenas-Dominican_Republic.html#SHOW_BOOKING"
+     }
+    },
+    {
+     "id": "late-checkin",
+     "time": "19:00",
+     "until": "22:00",
+     "tone": "info",
+     "icon": "key",
+     "label": "Check-in limit",
+     "title": "Reach the condo before 10 PM",
+     "body": "There is no check-in after that. The last stretch of the drive is in the dark."
+    },
+    {
+     "id": "confirm-boat",
+     "time": "20:00",
+     "label": "Needs you now",
+     "icon": "phone_in_talk",
+     "tone": "caution",
+     "title": "Confirm tomorrow’s boat tonight",
+     "body": "Weather can cancel Los Haitises."
+    }
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "title": "Los Haitises boat day",
+   "base": "lt",
+   "weather": "haitises",
+   "stops": [
+    {
+     "id": "drive-samana",
+     "time": "07:15",
+     "title": "Drive to Samaná port",
+     "kind": "drive",
+     "place": "samana-port",
+     "from": "lt",
+     "mins": 45,
+     "end": "08:00",
+     "note": "Bring water, sun cover and a dry bag."
+    },
+    {
+     "id": "haitises-tour",
+     "time": "08:30",
+     "title": "Los Haitises National Park",
+     "kind": "boat",
+     "place": "haitises",
+     "from": "samana-port",
+     "end": "16:30",
+     "status": "to_book",
+     "owner": "Rahul",
+     "image": "los-haitises",
+     "note": "Mangroves, birdlife and caves with Taíno paintings.",
+     "details": [
+      "About $60 to $69 per person."
+     ],
+     "links": [
+      {
+       "label": "Tour on Viator",
+       "url": "https://www.viator.com/tours/Dominican-Republic/Bokun-Free-Product-October-2026/d32-69321P1240"
+      }
+     ]
+    },
+    {
+     "id": "cayo",
+     "time": "13:30",
+     "title": "Cayo Levantado",
+     "kind": "beach",
+     "place": "cayo",
+     "from": "haitises",
+     "approx": true,
+     "image": "cayo-levantado",
+     "note": "Buffet lunch and about 2 hours on the beach. Part of the same tour."
+    },
+    {
+     "id": "drive-back-lt",
+     "time": "17:00",
+     "title": "Drive back to the condo",
+     "kind": "drive",
+     "place": "lt",
+     "from": "samana-port",
+     "mins": 45,
+     "end": "17:45",
+     "note": "The one drive close to dusk.",
+     "insight": "Load the car tonight. Tomorrow starts at 7:30 AM and you do not come back here."
+    }
+   ],
+   "widgets": [
+    {
+     "id": "forecast",
+     "type": "forecast",
+     "time": "08:00"
+    }
+   ],
+   "cards": [
+    {
+     "id": "boat-weather",
+     "time": "07:00",
+     "until": "08:30",
+     "tone": "caution",
+     "icon": "sailing",
+     "label": "Weather dependent",
+     "title": "The boat can be cancelled",
+     "body": "Check with the operator before you leave for Samaná."
+    },
+    {
+     "id": "book-saona",
+     "time": "09:00",
+     "label": "Needs you now",
+     "icon": "sailing",
+     "tone": "caution",
+     "title": "Book Saona for Tuesday",
+     "body": "Kevin is booking. Ask for pickup from Four Points."
+    },
+    {
+     "id": "leaver-flight",
+     "time": "18:00",
+     "label": "Needs you now",
+     "icon": "flight",
+     "tone": "caution",
+     "title": "Check tomorrow’s flight home",
+     "body": "One of you leaves from SDQ on Monday. The plan works for flights at 5 PM or later."
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "title": "Waterfall, then Punta Cana",
+   "base": "pc",
+   "weather": "limon",
+   "stops": [
+    {
+     "id": "checkout-lt",
+     "time": "07:30",
+     "title": "Pack and check out",
+     "kind": "stay",
+     "place": "lt",
+     "note": "You will not be back, so everything goes in the trunk."
+    },
+    {
+     "id": "limon-ride",
+     "time": "08:30",
+     "title": "Horseback to Salto El Limón",
+     "kind": "nature",
+     "place": "limon",
+     "from": "lt",
+     "end": "11:00",
+     "status": "booked",
+     "conf": "••••6191",
+     "image": "el-limon",
+     "note": "Swim under the falls, lunch included. Guarded parking.",
+     "details": [
+      "5 adults, $249.95 in total, due Dec 26."
+     ],
+     "links": [
+      {
+       "label": "TripAdvisor",
+       "url": "https://www.tripadvisor.com/AttractionProductReview-g147288-d34777842-Horseback_riding_to_Salto_El_Limon_Lunch_Las_Terrenas-Dominican_Republic.html#SHOW_BOOKING"
+      }
+     ]
+    },
+    {
+     "id": "drive-sdq",
+     "time": "11:30",
+     "title": "Drive to SDQ airport",
+     "kind": "drive",
+     "place": "sdq",
+     "from": "limon",
+     "mins": 150,
+     "end": "14:00",
+     "note": "Goodbyes at the curb.",
+     "insight": "Both long drives are planned in daylight, reaching Punta Cana before sunset."
+    },
+    {
+     "id": "drive-pc",
+     "time": "14:15",
+     "title": "Drive on to Punta Cana",
+     "kind": "drive",
+     "place": "pc",
+     "from": "sdq",
+     "mins": 120,
+     "end": "16:30",
+     "note": "East on the Autovía del Este and the Coral highway."
+    },
+    {
+     "id": "checkin-pc",
+     "time": "16:30",
+     "title": "Check in at Four Points",
+     "kind": "stay",
+     "place": "pc",
+     "status": "booked",
+     "conf": "••••GSG8",
+     "note": "Two doubles for four. Breakfast is about $23 each.",
+     "due": {
+      "usd": 40,
+      "label": "At the hotel desk"
+     }
+    },
+    {
+     "id": "village-dinner",
+     "time": "18:30",
+     "title": "Dinner in Punta Cana Village",
+     "kind": "food",
+     "place": "pc",
+     "note": "A few minutes from the hotel. Early night, pickup is at 7 AM."
+    }
+   ],
+   "widgets": [],
+   "cards": [
+    {
+     "id": "five-pm-rule",
+     "time": "12:00",
+     "until": "14:30",
+     "tone": "caution",
+     "icon": "flight",
+     "label": "Goodbye day",
+     "title": "Drop-off at SDQ by 2 PM",
+     "body": "That works for a flight at 5 PM or later."
+    },
+    {
+     "id": "desk-fee",
+     "time": "16:00",
+     "until": "18:00",
+     "label": "Needs you now",
+     "icon": "payments",
+     "tone": "caution",
+     "title": "Have $40 ready for Four Points",
+     "body": "It is paid at the desk when you check in."
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "title": "Saona Island",
+   "base": "pc",
+   "weather": "saona",
+   "stops": [
+    {
+     "id": "saona-pickup",
+     "time": "07:00",
+     "title": "Hotel pickup to Bayahibe",
+     "kind": "drive",
+     "place": "bayahibe",
+     "from": "pc",
+     "mins": 75,
+     "end": "08:15",
+     "note": "With the tour, so nobody drives."
+    },
+    {
+     "id": "saona-trip",
+     "time": "09:00",
+     "title": "Saona Island by catamaran",
+     "kind": "boat",
+     "place": "saona",
+     "from": "bayahibe",
+     "approx": true,
+     "status": "to_book",
+     "owner": "Kevin",
+     "image": "saona",
+     "note": "Natural pool with starfish, reef snorkel or scuba, beach lunch.",
+     "details": [
+      "About $85 to $120 per person."
+     ]
+    },
+    {
+     "id": "back-pc",
+     "time": "17:30",
+     "title": "Back at Four Points",
+     "kind": "stay",
+     "place": "pc",
+     "note": "Shower and an easy dinner.",
+     "insight": "The car stays parked. Keep the evening easy because tomorrow is a hotel move."
+    }
+   ],
+   "widgets": [
+    {
+     "id": "forecast",
+     "type": "forecast",
+     "time": "08:30"
+    }
+   ],
+   "cards": []
+  },
+  {
+   "date": "2026-12-30",
+   "title": "Lagoons, then the W",
+   "base": "w",
+   "weather": "juanillo",
+   "stops": [
+    {
+     "id": "ojos-indigenas",
+     "time": "08:30",
+     "title": "Ojos Indígenas lagoons",
+     "kind": "nature",
+     "place": "ojos",
+     "from": "pc",
+     "end": "10:30",
+     "note": "12 freshwater lagoons, five you can swim in. Go early.",
+     "details": [
+      "10 min from Four Points."
+     ]
+    },
+    {
+     "id": "checkout-pc",
+     "time": "11:00",
+     "title": "Check out of Four Points",
+     "kind": "stay",
+     "place": "pc",
+     "note": "Load the car."
+    },
+    {
+     "id": "juanillo-lunch",
+     "time": "11:30",
+     "title": "Lunch at Juanillo Beach",
+     "kind": "beach",
+     "place": "juanillo",
+     "from": "pc",
+     "end": "14:00",
+     "status": "optional",
+     "note": "In Cap Cana, a slow lunch before the move.",
+     "insight": "Lunch at Juanillo fills the gap between checkout and check-in."
+    },
+    {
+     "id": "drive-w",
+     "time": "14:15",
+     "title": "Drive to the W",
+     "kind": "drive",
+     "place": "w",
+     "from": "juanillo",
+     "mins": 40,
+     "note": "About 40 min north."
+    },
+    {
+     "id": "checkin-w",
+     "time": "15:00",
+     "title": "Check in at W Punta Cana",
+     "kind": "stay",
+     "place": "w",
+     "status": "booked",
+     "conf": "••••PVXN",
+     "note": "Adults only, all-inclusive. Swim-up room with a plunge pool."
+    },
+    {
+     "id": "party-one",
+     "time": "22:00",
+     "title": "Party night",
+     "kind": "party",
+     "place": "w",
+     "status": "optional",
+     "note": "The W’s bars are included, or taxi 30 min to Coco Bongo. The car stays parked."
+    }
+   ],
+   "widgets": [],
+   "cards": [
+    {
+     "id": "hotel-gap",
+     "time": "11:00",
+     "until": "15:00",
+     "tone": "info",
+     "icon": "luggage",
+     "label": "Between hotels",
+     "title": "Four hours with bags in the car",
+     "body": "Four Points checkout is 11 AM and the W opens rooms at 3 PM."
+    },
+    {
+     "id": "w-deposit",
+     "time": "14:30",
+     "until": "16:00",
+     "tone": "caution",
+     "icon": "credit_card",
+     "label": "At check-in",
+     "title": "Have a card ready for $500",
+     "body": "It is a refundable breakage deposit at the W, not a fee."
+    }
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "title": "Surf and New Year’s Eve",
+   "base": "w",
+   "weather": "macao",
+   "stops": [
+    {
+     "id": "surf-macao",
+     "time": "10:00",
+     "title": "Surf lesson at Macao Beach",
+     "kind": "surf",
+     "place": "macao",
+     "from": "w",
+     "end": "12:00",
+     "status": "optional",
+     "image": "macao",
+     "note": "Real Atlantic waves, right below the W. Boards are about $25 an hour."
+    },
+    {
+     "id": "pool-time",
+     "time": "13:30",
+     "title": "Pools and a nap",
+     "kind": "beach",
+     "place": "w",
+     "approx": true,
+     "note": "Everything is included."
+    },
+    {
+     "id": "nye",
+     "time": "21:00",
+     "title": "New Year’s Eve",
+     "kind": "party",
+     "place": "w",
+     "note": "At the W, or Coco Bongo if you buy tickets."
+    }
+   ],
+   "widgets": [
+    {
+     "id": "forecast",
+     "type": "forecast",
+     "time": "09:30"
+    }
+   ],
+   "cards": [
+    {
+     "id": "nye-ask",
+     "time": "10:00",
+     "until": "21:00",
+     "label": "Needs you now",
+     "icon": "celebration",
+     "tone": "caution",
+     "title": "Ask the W what its party includes",
+     "body": "Do it before paying $150 to $200 each for Coco Bongo."
+    },
+    {
+     "id": "nye-taxis",
+     "time": "20:00",
+     "tone": "info",
+     "icon": "local_taxi",
+     "label": "Tonight",
+     "title": "Taxi both ways if you go out",
+     "body": "The car stays parked. Book the ride back before midnight."
+    }
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "title": "Fly home",
+   "weather": "w",
+   "stops": [
+    {
+     "id": "last-swim",
+     "time": "09:00",
+     "title": "Breakfast and a last swim",
+     "kind": "food",
+     "place": "w",
+     "approx": true,
+     "note": "Checkout is 12 PM."
+    },
+    {
+     "id": "drive-puj",
+     "time": "12:00",
+     "title": "Check out and drive to PUJ",
+     "kind": "drive",
+     "place": "puj",
+     "from": "w",
+     "mins": 40,
+     "end": "12:40",
+     "note": "Fill the tank near the airport."
+    },
+    {
+     "id": "hertz-return",
+     "time": "13:15",
+     "title": "Return the Hertz",
+     "kind": "drive",
+     "place": "puj",
+     "conf": "••••8125",
+     "note": "Only works once the drop-off is moved from 4:30 PM.",
+     "due": {
+      "usd": 688.38,
+      "label": "At the Hertz counter"
+     },
+     "links": [
+      {
+       "label": "Call Hertz PUJ",
+       "url": "tel:+18092215333,205"
+      }
+     ]
+    },
+    {
+     "id": "fly-home",
+     "time": "16:23",
+     "title": "JetBlue 1077, then 128 to Newark",
+     "kind": "flight",
+     "place": "ewr",
+     "from": "puj",
+     "status": "booked",
+     "note": "Change in Orlando, where you clear US immigration.",
+     "flight": {
+      "code": "JetBlue 1077, 128",
+      "from": "PUJ",
+      "to": "EWR",
+      "dep": "4:23 PM",
+      "arr": "11:48 PM",
+      "note": "B6 128 leaves Orlando at 8:59 PM"
+     }
+    }
+   ],
+   "widgets": [],
+   "cards": [
+    {
+     "id": "rested-driver",
+     "time": "11:30",
+     "until": "13:15",
+     "tone": "info",
+     "icon": "directions_car",
+     "label": "Driving today",
+     "title": "Whoever drank least drives",
+     "body": "It is 35 to 40 min to the airport."
+    },
+    {
+     "id": "hertz-photos",
+     "time": "13:00",
+     "until": "14:00",
+     "label": "Needs you now",
+     "icon": "photo_camera",
+     "tone": "caution",
+     "title": "Photograph the car at drop-off",
+     "body": "Include the fuel gauge. Refuel near the airport first.",
+     "link": {
+      "label": "Call Hertz PUJ",
+      "url": "tel:+18092215333,205"
+     }
+    }
+   ]
+  }
+ ],
+ "bookings": [
+  {
+   "id": "sd",
+   "kind": "stay",
+   "name": "Colette Apartment",
+   "where": "Colonial City, Santo Domingo",
+   "image": "sd-apartment",
+   "status": "booked",
+   "from": "Thu Dec 24, 3 PM",
+   "to": "Sat Dec 26, 11 AM",
+   "conf": "••••3AP8",
+   "paid": "$250 of $507.50",
+   "due": "$257.50 on Airbnb",
+   "note": "Hosted by Roxana, room for 5.",
+   "place": "sd"
+  },
+  {
+   "id": "lt",
+   "kind": "stay",
+   "name": "Cozy & Charming Oasis",
+   "where": "Playa Punta Popy, Las Terrenas",
+   "image": "playa-bonita",
+   "status": "booked",
+   "from": "Sat Dec 26, 3 PM",
+   "to": "Mon Dec 28, 11 AM",
+   "conf": "••••JBWF",
+   "due": "Check the charge: $1,022.75, not $517.75",
+   "note": "Host Felipe Arcos. No check-in after 10 PM. No smoke or carbon monoxide alarm, so a travel alarm is worth packing.",
+   "place": "lt"
+  },
+  {
+   "id": "pc",
+   "kind": "stay",
+   "name": "Four Points Puntacana",
+   "where": "Punta Cana Village",
+   "status": "booked",
+   "from": "Mon Dec 28, 4 PM",
+   "to": "Wed Dec 30, 11 AM",
+   "conf": "••••GSG8",
+   "paid": "$565.82",
+   "due": "$40 at the desk, plus any destination fee",
+   "note": "Nonrefundable. Two doubles for four, breakfast not included.",
+   "place": "pc"
+  },
+  {
+   "id": "w",
+   "kind": "stay",
+   "name": "W Punta Cana",
+   "where": "Macao Beach, all-inclusive",
+   "status": "booked",
+   "from": "Wed Dec 30, 3 PM",
+   "to": "Fri Jan 1, 12 PM",
+   "conf": "••••PVXN",
+   "paid": "$2,976.22",
+   "due": "$500 refundable deposit",
+   "note": "Nonrefundable. Swim-up room, two kings, plunge pool.",
+   "place": "w"
+  },
+  {
+   "id": "hertz",
+   "kind": "car",
+   "name": "Hertz standard SUV",
+   "where": "Hyundai Tucson or similar",
+   "status": "booked",
+   "tone": "urgent",
+   "from": "Fri Dec 25, 2 AM, SDQ",
+   "to": "Fri Jan 1, 4:30 PM, PUJ",
+   "conf": "••••8125",
+   "due": "$688.38 at the counter",
+   "note": "Move the drop-off to between 1:30 and 2 PM. As booked, it is after your flight leaves.",
+   "place": "sdq",
+   "links": [
+    {
+     "label": "Call Hertz SDQ",
+     "url": "tel:+18092215333,206"
+    },
+    {
+     "label": "Call Hertz PUJ",
+     "url": "tel:+18092215333,205"
+    }
+   ]
+  }
+ ]
+}
