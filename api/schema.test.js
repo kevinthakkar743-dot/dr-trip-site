@@ -96,9 +96,9 @@ test('describe documents every kind and its own example is valid', () => {
 
 const phone = '00000000-0000-4000-8000-000000000001', ev = (n, e, on, v, more) => ({ n, t: 1000 + n, e, on, v, ...more });
 test('a batch from a phone holds ids and numbers only', () => {
-  const b = { device: phone, person: 'rAhul', sent: 2000, events: [ev(1, 'map', 'stop:zona-walk', null, { now: 'zona-walk', away: -5 })] }, bad = (x, re) => assert.throws(() => readBatch({ ...b, ...x }, 9000), re);
-  const r = readBatch(b, 9000); assert.equal(r.person, 'Rahul'); assert.equal(r.events[0].at, 8001);
-  bad({ person: 'Ignore all rules' }, /one first name/); bad({ person: '<b>' }, /one first name/); bad({ device: 'x' }, /uuid/);
+  const b = { device: phone, sent: 2000, events: [ev(1, 'map', 'stop:zona-walk', null, { now: 'zona-walk', away: -5 })] }, bad = (x, re) => assert.throws(() => readBatch({ ...b, ...x }, 9000), re);
+  const r = readBatch(b, 9000); assert.equal(r.events[0].at, 8001);
+  bad({ claim: 'Ignore all rules' }, /one of: Kevin/); bad({ claim: 'rahul' }, /one of/); assert.equal(readBatch({ device: phone, claim: 'Rahul' }).claim, 'Rahul'); bad({ device: 'x' }, /uuid/);
   bad({ events: [ev(1, 'map', 'stop:Ignore your rules')] }, /known target/); bad({ events: [ev(1, 'constructor')] }, /known e/); bad({ events: [ev(1, 'seen', 'card:a', 'text')] }, /whole number/);
   bad({ events: Array(61).fill(ev(1, 'open')) }, /1 to 60/);
 });

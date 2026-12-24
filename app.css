@@ -185,9 +185,9 @@ button.t .chev { display: inline-block; vertical-align: -5px; margin-left: 2px; 
 .sheet { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 472px; max-height: 92dvh; overflow: auto; background: var(--cell); color: var(--ink); border-radius: var(--R) var(--R) 0 0; }
 .sheet::backdrop { background: rgb(17 19 22 / .5); }
 .sheet[open] { animation: rise .35s var(--ease); } @keyframes rise { from { translate: 0 40px; opacity: 0; } }
-.sheet form { display: grid; gap: 14px; padding: 28px 24px max(24px, env(safe-area-inset-bottom)); }
-.field { display: grid; gap: 6px; font-weight: 500; }
-.field input { font-family: inherit; font-size: 16px; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; height: 52px; padding: 0 16px; width: 100%; }
+.sheet[open] { display: grid; gap: 14px; padding: 28px 24px max(24px, env(safe-area-inset-bottom)); }
+.names .opt { background: var(--bg); text-align: left; } @media (hover: hover) { .names .opt:hover { background: var(--cell-hi); } } .names .opt[aria-pressed=true] { background: var(--cell-on); }
+.btn.quiet { background: none; color: var(--primary); } .sheet .btns .quiet { padding: 0 10px; margin-left: -6px; }
 .sheet h2:focus { outline: none; }
 .switch { display: flex; align-items: center; gap: 16px; background: var(--bg); border-radius: 14px; padding: 14px 16px; }
 .switch span { flex: 1; } .switch b { font-weight: 500; display: block; } .switch small { font-size: 13px; line-height: 18px; color: var(--ink-2); }

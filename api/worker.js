@@ -4,7 +4,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { apply, describe } from './schema.js';
 import { brief } from './brief.js';
-import { EVENTS, MAX, local, nameOf, readBatch, report } from './events.js';
+import { EVENTS, MAX, PEOPLE, local, nameOf, readBatch, report } from './events.js';
 import seed from '../trip.json';
 
 const MAX_BODY = 32_000, PER_MINUTE = 40, UNDO = 20;
@@ -24,6 +24,8 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cors, 'Access-Control-Max-Age': '86400' } });
     const trip = env.TRIP.get(env.TRIP.idFromName('trip'));
 
+    const path = new URL(req.url).pathname;
+    if (path === '/people' && req.method === 'GET') return json(await trip.people(new URL(req.url).searchParams.get('device')), 200, { 'Cache-Control': 'no-store' });
     if (req.method === 'GET') {
       const { rev, state } = await trip.read(), etag = `"${rev}"`;
       const headers = { ETag: etag, 'Cache-Control': 'no-cache' };
@@ -32,7 +34,7 @@ export default {
     }
     if (req.method !== 'POST') return fail(405, 'Use GET to read or POST to write');
 
-    if (new URL(req.url).pathname === '/events') {
+    if (path === '/events') {
       if (req.headers.get('Origin') !== env.SITE) return fail(403, 'Only the trip page can send events');
       const raw = await req.text(); if (raw.length > MAX.body) return fail(413, 'Too much at once');
       let batch; try { batch = readBatch(JSON.parse(raw)); } catch (e) { return fail(400, e.message); }
@@ -73,16 +75,27 @@ export class Trip extends DurableObject {
     this.sends = this.sends.filter(t => now - t < 60_000);
     if (this.sends.push(now) > 150) return { status: 429, body: { ok: false } };
     if (b.forget) { this.drop([b.device]); return { status: 200, body: { ok: true } }; }
-    const had = this.sql.exec('select day, today from devices where device = ?', b.device).toArray()[0];
-    if (!had && this.sql.exec('select count(*) c from devices').one().c >= MAX.devices) return { status: 403, body: { ok: false, error: 'The study is full' } };
-    const used = had?.day === day ? had.today : 0;
+    const had = this.sql.exec('select person, day, today from devices where device = ?', b.device).toArray()[0], { w, dark, touch, places } = b.phone;
+    if (b.claim) { // one name, one person. again is the same person on a second phone or browser
+      const { free } = this.people(b.device);
+      if (!b.again && !free.includes(b.claim)) return { status: 409, body: { ok: false, error: 'taken' } };
+      if (!had && this.sql.exec('select count(*) c from devices').one().c >= MAX.devices) return { status: 403, body: { ok: false, error: 'The study is full' } };
+      this.sql.exec('insert into devices (device, person, said, since, day, today, w, dark, touch, places) values (?,?,?,?,?,?,?,?,?,?) on conflict (device) do update set person = excluded.person, said = excluded.said, places = excluded.places', b.device, b.claim, b.claim, now, day, had?.day === day ? had.today : 0, w, dark, touch, places);
+      return { status: 200, body: { ok: true } };
+    }
+    if (!had) return { status: 409, body: { ok: false, error: 'join first' } };
+    const used = had.day === day ? had.today : 0;
     if (used + b.events.length > MAX.perDeviceDay) return { status: 403, body: { ok: false, error: 'Enough for today' } };
-    const { w, dark, touch, places } = b.phone;
-    this.ctx.storage.transactionSync(() => { // said is what the phone calls itself, so a name Muse corrected stays corrected
-      this.sql.exec('insert into devices values (?,?,?,?,?,?,?,?,?,?) on conflict (device) do update set person = case when said = excluded.said then person else excluded.person end, said = excluded.said, day = excluded.day, today = excluded.today, w = excluded.w, dark = excluded.dark, touch = excluded.touch, places = excluded.places', b.device, b.person, b.person, now, day, used + b.events.length, w, dark, touch, places);
+    this.ctx.storage.transactionSync(() => {
+      this.sql.exec('update devices set day = ?, today = ?, w = ?, dark = ?, touch = ?, places = ? where device = ?', day, used + b.events.length, w, dark, touch, places, b.device);
       for (const x of b.events) this.sql.exec('insert or ignore into events values (?,?,?,?,?,?,?,?)', b.device, x.n, x.at, x.e, x.on, x.v, x.now, x.away); // a resend is ignored
     });
     return { status: 200, body: { ok: true } };
+  }
+  /** Names still free, names in use, and the one this phone holds. */
+  people(device) {
+    const all = this.sql.exec('select device, person from devices').toArray(), you = all.find(d => d.device === device)?.person, used = new Set(all.map(d => d.person).filter(p => p !== you)); // your own name stays yours, on every phone you use
+    return { free: PEOPLE.filter(p => !used.has(p)), taken: PEOPLE.filter(p => used.has(p)), ...(you && { you }) };
   }
   drop(devices) { this.ctx.storage.transactionSync(() => { for (const d of devices) { this.sql.exec('delete from events where device = ?', d); this.sql.exec('delete from devices where device = ?', d); } }); }
   log(ops, results) { this.sql.exec('insert into writes (at, ops, results) values (?,?,?)', Date.now(), JSON.stringify(ops), JSON.stringify(results)); }

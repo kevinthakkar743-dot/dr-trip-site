@@ -215,7 +215,7 @@ export function describe(state) {
       what: 'How the group uses the page, from people who joined. Private: only your key can read it, so never put it on the page or in the group chat.',
       report: '{op:"report", date?, person?}. Counted and ready to write up: people, group, items, how fast your updates reached them, answers, taps that did nothing.',
       events: '{op:"events", date?, person?, type?, page?}. Every single event, 300 a page.', changes: '{op:"changes", date?, page?}. Everything you changed and when, 20 a page.',
-      rename: '{op:"rename", from, to}. Fixes a misspelt name or joins two together.', forget: '{op:"forget", person}. Deletes all their data for good. Only when that person asks.',
+      rename: '{op:"rename", from, to}. For someone who picked the wrong name.', forget: '{op:"forget", person}. Deletes all their data for good. Only when that person asks.',
       types: EVENTS, context: 'Each event also has the current or next stop and the minutes until it starts, negative once it has started. Times are Dominican.',
     },
     operations: {

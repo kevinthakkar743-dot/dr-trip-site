@@ -329,7 +329,7 @@ function itinerary() {
     h('div.col', null, section('Full itinerary', h('div.days', null, blocks), h('span.b', null, `${trip.days.length} days`))),
     h('div.col', null, section('Stays and car', group(trip.bookings.map(b => bookingRow(b)))),
       section('More', group(h('div.cell', { 'data-k': 'page:extras' }, h('a.row', { href: 'classic.html' }, lead(null, 'info'), h('div.txt', null, h('div.t', null, 'Extras and car rules'), h('div.b', null, 'The full booking details on the first version of this site')), icon('arrow_forward', 's'))),
-        me.on && h('div.cell', null, h('button.row', { onclick: me.sheet }, lead(null, 'group'), h('div.txt', null, h('div.t', null, 'Trip study'), h('div.b', null, me.joined() ? `Saving your taps as ${me.name()}` : 'Off for you. Tap to join')), icon('arrow_forward', 's')))))),
+        me.on && h('div.cell', null, h('button.row', { onclick: me.sheet }, lead(null, 'group'), h('div.txt', null, h('div.t', null, 'Trip study'), h('div.b', null, me.joined() ? `Saving your taps as ${me.name()}` : 'Tap to pick your name')), icon('arrow_forward', 's')))))),
   ];
 }
 

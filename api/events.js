@@ -1,4 +1,4 @@
-// The trip study: what people do on the page. Only people who typed their name and tapped Join are recorded.
+// The trip study: what people do on the page. Only people who picked their name are recorded.
 // The write side is public, so it takes ids, fixed words and numbers only. No free text can reach Muse through it.
 export const EVENTS = {
   open: 'opened or came back to the page. v = load time in ms, empty when coming back',
@@ -19,13 +19,15 @@ export const MAX = { batch: 60, perDeviceDay: 3000, devices: 25, body: 16_000 };
 const int = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
 const no = m => { throw new Error(m); };
 
-export const nameOf = v => typeof v === 'string' && /^\p{L}{1,16}$/u.test(v.trim()) ? v.trim()[0].toUpperCase() + v.trim().slice(1).toLowerCase() : no('person must be one first name, letters only, up to 16');
+export const PEOPLE = ['Kevin', 'Vinayak', 'Sivani', 'Chetna', 'Rahul'];
+export const nameOf = v => PEOPLE.includes(v) ? v : no(`name must be one of: ${PEOPLE.join(', ')}`);
 
 /** Checks a batch from a phone and puts its times on the server's clock. */
 export function readBatch(b, now = Date.now()) {
   if (!b || typeof b !== 'object' || !/^[0-9a-f-]{36}$/.test(b.device ?? '')) no('device must be a uuid');
   if (b.forget === true) return { device: b.device, forget: true };
-  const person = nameOf(b.person);
+  const c = b.phone ?? {}, phone = { w: int(c.w, 100, 10000) ? c.w : null, dark: +!!c.dark, touch: +!!c.touch, places: +!!c.places };
+  if (b.claim != null) return { device: b.device, claim: nameOf(b.claim), again: b.again === true, phone };
   if (!Array.isArray(b.events) || !b.events.length || b.events.length > MAX.batch) no(`events must be a list of 1 to ${MAX.batch}`);
   if (!int(b.sent, 1, 1e14)) no('sent must be a time in ms');
   const late = now - b.sent; // a phone with a wrong clock, or a queue sent hours later, still lands at the right time
@@ -37,8 +39,7 @@ export function readBatch(b, now = Date.now()) {
     if (e.away != null && !int(e.away, -20000, 20000)) no('away must be minutes');
     return { n: e.n, at: Math.min(now, Math.max(now - 30 * 864e5, e.t + late)), e: e.e, on: e.on ?? null, v: e.v ?? null, now: e.now ?? null, away: e.away ?? null };
   });
-  const c = b.phone ?? {};
-  return { device: b.device, person, events, phone: { w: int(c.w, 100, 10000) ? c.w : null, dark: +!!c.dark, touch: +!!c.touch, places: +!!c.places } };
+  return { device: b.device, events, phone };
 }
 
 /* ---------- reading ---------- */
@@ -94,6 +95,6 @@ export function report({ rows, devices, writes, state }) {
     museUpdates: { sent: writes.length, latest: reach },
     answers: Object.entries(asked).map(([k, a]) => { const w = widget(k.slice(7)); return { on: k, question: w?.question, answers: Object.fromEntries(Object.entries(a).map(([p, v]) => [p, w?.options?.[v] ?? v])) }; }),
     tapsThatDidNothing: Object.entries(tally(of(rows, 'tap').map(r => r.on))).slice(0, 10).map(([k, n]) => ({ on: k, title: title[k], times: n })),
-    readWithCare: ['Only people who joined are here. Name who is missing and do not guess why.', 'Five people at most: give counts, such as "3 of 5", not percentages or statistical claims.', 'On screen is not the same as read. Check with an ask widget or by asking them.', 'People know they are in the study, and Kevin also built the page, so report Kevin separately.', 'Say what you saw, then what you think it means, and keep the two apart.'],
+    readWithCare: ['Only people who picked their name are here. Name who is missing and do not guess why.', 'Five people at most: give counts, such as "3 of 5", not percentages or statistical claims.', 'On screen is not the same as read. Check with an ask widget or by asking them.', 'People were told their taps are saved, and Kevin also built the page, so report Kevin separately.', 'Say what you saw, then what you think it means, and keep the two apart.'],
   };
 }
